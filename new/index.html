@@ -34,9 +34,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/home.css?v=202612130500">
+<link rel="stylesheet" href="css/home.css?v=202612131300">
 <!-- 색 테마 (2026-12-12 확정 : 따뜻한 먹색 + 체리 빨강 + 크림 · 살구색, 시니어용 큰 글씨) -->
-<link rel="stylesheet" href="css/warm.css?v=202612130400">
+<link rel="stylesheet" href="css/warm.css?v=202612131200">
 </head>
 <body class="warm">
 
@@ -165,99 +165,542 @@
       <li><a href="detail.html"><span class="ico ico--live">
         <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="6" fill="#e5394a"/><text x="24" y="28.6" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" fill="#fff">LIVE</text><circle cx="24" cy="7.5" r="4.5" fill="#e5394a"/><path d="M22.6 5.4v4.2l3.4-2.1z" fill="#fff"/></svg>
       </span>수익화 라이브</a></li>
-      <li><a href="list.html?cat=live"><span class="ico ico--blue">
+      <li><a href="list.html?cat=live" data-q="live" aria-controls="q-live" aria-current="true"><span class="ico ico--blue">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v3H6z" fill="#cfe0ff"/><rect x="6" y="9" width="36" height="30" rx="5"/><path d="M19.5 23.5l-5 4.5 5 4.5M28.5 23.5l5 4.5-5 4.5M25.6 22.5l-3.2 11.5"/></svg>
       </span>프로그램</a></li>
-      <li><a href="list.html?cat=ebook"><span class="ico ico--duo">
+      <li><a href="list.html?cat=ebook" data-q="ebook" aria-controls="q-ebook"><span class="ico ico--duo">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path class="f-w" d="M24 13c-4-3-10-3.5-15-2v25c5-1.5 11-1 15 2z"/><path class="f-w" d="M24 13c4-3 10-3.5 15-2v25c-5-1.5-11-1-15 2z"/><path class="s-l" d="M13 18c2.7-.5 5.3-.3 7.3.7M13 23c2.7-.5 5.3-.3 7.3.7M13 28c2.7-.5 5.3-.3 7.3.7M27.7 23.7c2-1 4.6-1.2 7.3-.7M27.7 28.7c2-1 4.6-1.2 7.3-.7"/><path class="f-y" d="M29.5 9.6V20l2.6-2.1 2.6 2.1V9.2z" stroke-width="1.9"/></svg>
       </span>전자책</a></li>
-      <li><a href="list.html?cat=lecture"><span class="ico ico--duo">
+      <li><a href="list.html?cat=lecture" data-q="lecture" aria-controls="q-lecture"><span class="ico ico--duo">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path class="f-y" d="M27.5 5L11 27.5h11.5L20 43l17-23.5H25.5z"/><path d="M38.5 8.5l3.2-3.2M40.5 14.5h4.3M7.5 39.5l-3.2 3.2" stroke-width="2.4"/></svg>
       </span>초효율 강의</a></li>
-      <li><a href="list.html?cat=free"><span class="ico ico--duo">
+      <li><a href="list.html?cat=free" data-q="free" aria-controls="q-free"><span class="ico ico--duo">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path class="f-w" d="M10 26h28v13a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2z"/><rect class="f-a" x="7" y="17" width="34" height="9" rx="2.5"/><path class="f-y" d="M20.5 17h7v24h-7z" stroke-width="2"/><path class="f-y" d="M24 17c-3-6-11-7-11-2.5S20 17 24 17zM24 17c3-6 11-7 11-2.5S28 17 24 17z"/></svg>
       </span>무료자료</a></li>
     </ul>
   </nav>
 
-  <!-- ===== 프로그램 베스트 ===== -->
-  <section class="sec wrap" id="sec-live" data-rail>
-    <div class="sec-head">
-      <h2>프로그램 베스트</h2>
-      <div class="sec-ctrl">
-        <button type="button" class="r-prev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <a href="list.html?cat=live">모두보기</a>
-        <button type="button" class="r-next" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <!-- ===== 바로가기 아래 (2026-12-13) : 아이콘마다 [패키지 말풍선] → [OO 베스트] → [모든 OO]
+       위 아이콘 4개(수익화 라이브 빼고)를 누르면 이 묶음(qgroup)만 그 분류 것으로 바뀜. 처음엔 프로그램.
+       말풍선 = 묶음 패키지 상품(맨 앞) + 그 패키지에 든 낱개 상품. 상품을 바꾸려면 이 안의 카드만 고치면 됨 ===== -->
+  <div class="qgroup" id="q-live" data-q="live">
+    <!-- 프로그램 패키지 말풍선 -->
+    <div class="qpanel wrap">
+      <div class="qpanel-in">
+        <h2 class="qpanel-title">프로그램 패키지</h2>
+        <div class="qgrid">
+          <article class="card">
+            <!-- 묶음 패키지 (맨 앞) -->
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><img class="card-img" src="assets/allinone-cover.webp" alt="" loading="lazy"></div>
+              <div class="card-body">
+                <h3 class="card-title">바코드랩 5팩 패키지</h3>
+                <p class="card-stat">5팩<i></i>프로그램 5개</p>
+                <p class="card-price"><b class="card-off">15%</b>1,090,000원<s class="card-was">1,289,000원</s></p>
+              </div>
+            </a>
+            <button type="button" class="card-like" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+          </article>
+          <article class="card">
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><video class="card-video" src="assets/shorts100-cover.mp4" poster="assets/shorts100-cover.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+              <div class="card-body">
+                <h3 class="card-title">Shorts 100 템플릿</h3>
+                <p class="card-stat">유튜브<i></i>쇼츠</p>
+                <p class="card-price"><b class="card-off">30%</b>350,000원<s class="card-was">500,000원</s></p>
+              </div>
+            </a>
+            <button type="button" class="card-like" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+          </article>
+          <article class="card">
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><video class="card-video" src="assets/longform-cover.mp4" poster="assets/longform-cover.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+              <div class="card-body">
+                <h3 class="card-title">롱폼생성기</h3>
+                <p class="card-stat">유튜브<i></i>롱폼</p>
+                <p class="card-price"><b class="card-off">37%</b>550,000원<s class="card-was">880,000원</s></p>
+              </div>
+            </a>
+            <button type="button" class="card-like" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+          </article>
+          <article class="card">
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><video class="card-video" src="assets/threads-cover.mp4" poster="assets/threads-cover.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+              <div class="card-body">
+                <h3 class="card-title">셀로그로 스레드 매일 자동화</h3>
+                <p class="card-stat">스레드<i></i>자동 포스팅</p>
+                <p class="card-price"><b class="card-off">25%</b>290,000원<s class="card-was">390,000원</s></p>
+              </div>
+            </a>
+            <button type="button" class="card-like" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+          </article>
+          <article class="card">
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><video class="card-video" src="assets/reelycut-cover.mp4" poster="assets/reelycut-cover.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+              <div class="card-body">
+                <h3 class="card-title">릴리컷</h3>
+                <p class="card-stat">인스타그램<i></i>릴스<i></i>카드뉴스</p>
+                <p class="card-price free"><b class="card-off">100%</b>무료<s class="card-was">800,000원</s></p>
+              </div>
+            </a>
+            <button type="button" class="card-like" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+          </article>
+          <article class="card">
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><img class="card-img" src="assets/inpock-cover.webp" alt="" loading="lazy"></div>
+              <div class="card-body">
+                <h3 class="card-title">인포크링크에 쿠팡파트너스 연결</h3>
+                <p class="card-stat">인포크링크<i></i>쿠팡 링크</p>
+                <p class="card-price"><b class="card-off">23%</b>99,000원<s class="card-was">130,000원</s></p>
+              </div>
+            </a>
+            <button type="button" class="card-like" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+          </article>
+        </div>
       </div>
     </div>
-    <div class="rail">
 
-      <article class="card">
-        <a href="detail.html" class="card-link">
-          <div class="card-thumb">
-            <!-- 릴리컷 : 바코드랩 원본 썸네일(움직이는 영상 4초 + 멈춘 그림) -->
-            <video class="card-video" src="assets/reelycut-cover.mp4" poster="assets/reelycut-cover.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">릴리컷</h3>
-            <p class="card-stat">인스타그램<i></i>릴스<i></i>카드뉴스</p>
-            <p class="card-price free"><b class="card-off">100%</b>무료<s class="card-was">800,000원</s></p>
-          </div>
-        </a>
-        <button type="button" class="card-like" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
-      </article>
+    <!-- ===== 프로그램 베스트 ===== -->
+    <section class="sec wrap" id="sec-live" data-rail>
+      <div class="sec-head">
+        <h2>프로그램 베스트</h2>
+        <div class="sec-ctrl">
+          <button type="button" class="r-prev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <a href="list.html?cat=live">모두보기</a>
+          <button type="button" class="r-next" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="rail">
 
-      <article class="card">
-        <a href="detail.html" class="card-link">
-          <div class="card-thumb"><div class="ph">프로그램 썸네일 자리<small>1040 × 650</small></div></div>
-          <div class="card-body">
-            <h3 class="card-title"><span class="blank">프로그램 이름</span></h3>
-            <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
-            <p class="card-price"><span class="blank">판매가</span></p>
-          </div>
-        </a>
-      </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb">
+              <!-- 릴리컷 : 바코드랩 원본 썸네일(움직이는 영상 4초 + 멈춘 그림) -->
+              <video class="card-video" src="assets/reelycut-cover.mp4" poster="assets/reelycut-cover.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">릴리컷</h3>
+              <p class="card-stat">인스타그램<i></i>릴스<i></i>카드뉴스</p>
+              <p class="card-price free"><b class="card-off">100%</b>무료<s class="card-was">800,000원</s></p>
+            </div>
+          </a>
+          <button type="button" class="card-like" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+        </article>
 
-      <article class="card">
-        <a href="detail.html" class="card-link">
-          <div class="card-thumb"><div class="ph">프로그램 썸네일 자리<small>1040 × 650</small></div></div>
-          <div class="card-body">
-            <h3 class="card-title"><span class="blank">프로그램 이름</span></h3>
-            <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
-            <p class="card-price"><span class="blank">판매가</span></p>
-          </div>
-        </a>
-      </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">프로그램 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <h3 class="card-title"><span class="blank">프로그램 이름</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
 
-      <article class="card">
-        <a href="detail.html" class="card-link">
-          <div class="card-thumb"><div class="ph">프로그램 썸네일 자리<small>1040 × 650</small></div></div>
-          <div class="card-body">
-            <h3 class="card-title"><span class="blank">프로그램 이름</span></h3>
-            <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
-            <p class="card-price"><span class="blank">판매가</span></p>
-          </div>
-        </a>
-      </article>
-    </div>
-  </section>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">프로그램 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <h3 class="card-title"><span class="blank">프로그램 이름</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
 
-  <!-- ===== 강의 베스트 (모두보기 = 강의 목록 판매순) ===== -->
-  <section class="sec wrap" id="sec-lecture-best" data-rail>
-    <div class="sec-head">
-      <h2>강의 베스트</h2>
-      <div class="sec-ctrl">
-        <button type="button" class="r-prev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <a href="list.html?cat=lecture&amp;sort=sales">모두보기</a>
-        <button type="button" class="r-next" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">프로그램 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <h3 class="card-title"><span class="blank">프로그램 이름</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 모든 프로그램 -->
+    <section class="sec wrap qall" id="all-live">
+      <div class="sec-head"><h2>모든 프로그램</h2></div>
+      <div class="qgrid">
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><img class="card-img" src="assets/allinone-cover.webp" alt="" loading="lazy"></div>
+            <div class="card-body">
+              <h3 class="card-title">바코드랩 5팩 패키지</h3>
+              <p class="card-stat">5팩<i></i>프로그램 5개</p>
+              <p class="card-price"><b class="card-off">15%</b>1,090,000원<s class="card-was">1,289,000원</s></p>
+            </div>
+          </a>
+          <button type="button" class="card-like" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><img class="card-img" src="assets/shorts100-cover.webp" alt="" loading="lazy"></div>
+            <div class="card-body">
+              <h3 class="card-title">Shorts 100 템플릿</h3>
+              <p class="card-stat">유튜브<i></i>쇼츠</p>
+              <p class="card-price"><b class="card-off">30%</b>350,000원<s class="card-was">500,000원</s></p>
+            </div>
+          </a>
+          <button type="button" class="card-like" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><img class="card-img" src="assets/longform-cover.webp" alt="" loading="lazy"></div>
+            <div class="card-body">
+              <h3 class="card-title">롱폼생성기</h3>
+              <p class="card-stat">유튜브<i></i>롱폼</p>
+              <p class="card-price"><b class="card-off">37%</b>550,000원<s class="card-was">880,000원</s></p>
+            </div>
+          </a>
+          <button type="button" class="card-like" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><img class="card-img" src="assets/threads-cover.webp" alt="" loading="lazy"></div>
+            <div class="card-body">
+              <h3 class="card-title">셀로그로 스레드 매일 자동화</h3>
+              <p class="card-stat">스레드<i></i>자동 포스팅</p>
+              <p class="card-price"><b class="card-off">25%</b>290,000원<s class="card-was">390,000원</s></p>
+            </div>
+          </a>
+          <button type="button" class="card-like" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><img class="card-img" src="assets/reelycut-cover.webp" alt="" loading="lazy"></div>
+            <div class="card-body">
+              <h3 class="card-title">릴리컷</h3>
+              <p class="card-stat">인스타그램<i></i>릴스<i></i>카드뉴스</p>
+              <p class="card-price free"><b class="card-off">100%</b>무료<s class="card-was">800,000원</s></p>
+            </div>
+          </a>
+          <button type="button" class="card-like" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><img class="card-img" src="assets/inpock-cover.webp" alt="" loading="lazy"></div>
+            <div class="card-body">
+              <h3 class="card-title">인포크링크에 쿠팡파트너스 연결</h3>
+              <p class="card-stat">인포크링크<i></i>쿠팡 링크</p>
+              <p class="card-price"><b class="card-off">23%</b>99,000원<s class="card-was">130,000원</s></p>
+            </div>
+          </a>
+          <button type="button" class="card-like" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="qgroup" id="q-ebook" data-q="ebook" hidden>
+    <!-- 전자책 패키지 말풍선 -->
+    <div class="qpanel wrap">
+      <div class="qpanel-in">
+        <h2 class="qpanel-title">전자책 패키지</h2>
+        <div class="qgrid">
+          <article class="card">
+            <!-- 묶음 패키지 (맨 앞) -->
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><div class="ph">전자책 패키지 표지 자리<small>1040 × 650</small></div></div>
+              <div class="card-body">
+                <h3 class="card-title"><span class="blank">전자책 패키지 이름</span></h3>
+                <p class="card-stat">전자책 <span class="blank">O</span>권</p>
+                <p class="card-price"><span class="blank">판매가</span></p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><div class="ph">포함 전자책 표지 자리<small>1040 × 650</small></div></div>
+              <div class="card-body">
+                <p class="card-by"><span class="blank">저자</span></p>
+                <h3 class="card-title"><span class="blank">전자책 제목</span></h3>
+                <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>구매 <span class="blank">OO</span>명</p>
+                <p class="card-price"><span class="blank">판매가</span></p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><div class="ph">포함 전자책 표지 자리<small>1040 × 650</small></div></div>
+              <div class="card-body">
+                <p class="card-by"><span class="blank">저자</span></p>
+                <h3 class="card-title"><span class="blank">전자책 제목</span></h3>
+                <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>구매 <span class="blank">OO</span>명</p>
+                <p class="card-price"><span class="blank">판매가</span></p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><div class="ph">포함 전자책 표지 자리<small>1040 × 650</small></div></div>
+              <div class="card-body">
+                <p class="card-by"><span class="blank">저자</span></p>
+                <h3 class="card-title"><span class="blank">전자책 제목</span></h3>
+                <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>구매 <span class="blank">OO</span>명</p>
+                <p class="card-price"><span class="blank">판매가</span></p>
+              </div>
+            </a>
+          </article>
+        </div>
       </div>
     </div>
-    <div class="rail">
 
-      <article class="card">
+    <!-- ===== 전자책 베스트 (2026-12-13 '인기 전자책'에서 이름 바꿈) ===== -->
+    <section class="sec wrap" id="sec-ebook" data-rail>
+      <div class="sec-head">
+        <h2>전자책 베스트</h2>
+        <div class="sec-ctrl">
+          <button type="button" class="r-prev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <a href="list.html?cat=ebook">모두보기</a>
+          <button type="button" class="r-next" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="rail">
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">전자책 표지 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">저자</span></p>
+              <h3 class="card-title"><span class="blank">전자책 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>구매 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">전자책 표지 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">저자</span></p>
+              <h3 class="card-title"><span class="blank">전자책 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>구매 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">전자책 표지 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">저자</span></p>
+              <h3 class="card-title"><span class="blank">전자책 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>구매 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 모든 전자책 -->
+    <section class="sec wrap qall" id="all-ebook">
+      <div class="sec-head"><h2>모든 전자책</h2></div>
+      <div class="qgrid">
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">전자책 표지 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">저자</span></p>
+              <h3 class="card-title"><span class="blank">전자책 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>구매 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">전자책 표지 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">저자</span></p>
+              <h3 class="card-title"><span class="blank">전자책 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>구매 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">전자책 표지 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">저자</span></p>
+              <h3 class="card-title"><span class="blank">전자책 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>구매 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">전자책 표지 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">저자</span></p>
+              <h3 class="card-title"><span class="blank">전자책 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>구매 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">전자책 표지 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">저자</span></p>
+              <h3 class="card-title"><span class="blank">전자책 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>구매 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">전자책 표지 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">저자</span></p>
+              <h3 class="card-title"><span class="blank">전자책 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>구매 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="qgroup" id="q-lecture" data-q="lecture" hidden>
+    <!-- 강의 패키지 말풍선 -->
+    <div class="qpanel wrap">
+      <div class="qpanel-in">
+        <h2 class="qpanel-title">강의 패키지</h2>
+        <div class="qgrid">
+          <article class="card">
+            <!-- 묶음 패키지 (맨 앞) -->
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><div class="ph">강의 패키지 썸네일 자리<small>1040 × 650</small></div></div>
+              <div class="card-body">
+                <h3 class="card-title"><span class="blank">강의 패키지 이름</span></h3>
+                <p class="card-stat">강의 <span class="blank">O</span>개</p>
+                <p class="card-price"><span class="blank">판매가</span></p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><div class="ph">포함 강의 썸네일 자리<small>1040 × 650</small></div></div>
+              <div class="card-body">
+                <p class="card-by"><span class="blank">강사명</span></p>
+                <h3 class="card-title"><span class="blank">강의 제목</span></h3>
+                <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
+                <p class="card-price"><span class="blank">판매가</span></p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><div class="ph">포함 강의 썸네일 자리<small>1040 × 650</small></div></div>
+              <div class="card-body">
+                <p class="card-by"><span class="blank">강사명</span></p>
+                <h3 class="card-title"><span class="blank">강의 제목</span></h3>
+                <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
+                <p class="card-price"><span class="blank">판매가</span></p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><div class="ph">포함 강의 썸네일 자리<small>1040 × 650</small></div></div>
+              <div class="card-body">
+                <p class="card-by"><span class="blank">강사명</span></p>
+                <h3 class="card-title"><span class="blank">강의 제목</span></h3>
+                <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
+                <p class="card-price"><span class="blank">판매가</span></p>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 강의 베스트 (모두보기 = 강의 목록 판매순) ===== -->
+    <section class="sec wrap" id="sec-lecture-best" data-rail>
+      <div class="sec-head">
+        <h2>강의 베스트</h2>
+        <div class="sec-ctrl">
+          <button type="button" class="r-prev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <a href="list.html?cat=lecture&amp;sort=sales">모두보기</a>
+          <button type="button" class="r-next" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="rail">
+
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb">
+              <!-- 썸네일 : 대표 강의 영상 장면(assets/ceo-poster.jpg) 위에 문구 -->
+              <div class="tb tb--ceo">
+                <img class="tb-photo" src="assets/ceo-poster.jpg" alt="">
+                <p class="tb-eyebrow"><b>180억</b> 미디어 회사 CEO의</p>
+                <p class="tb-title">컨텐츠 마케팅 강의</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="card-by">180억 미디어 회사 대표 주노정</p>
+              <h3 class="card-title">컨텐츠 마케팅 강의</h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
+              <p class="card-price"><b class="card-off">69%</b>99,000원<s class="card-was">319,000원</s></p>
+            </div>
+          </a>
+          <button type="button" class="card-like" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+        </article>
+
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">강의 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">강사명</span></p>
+              <h3 class="card-title"><span class="blank">강의 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">강의 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">강사명</span></p>
+              <h3 class="card-title"><span class="blank">강의 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">강의 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">강사명</span></p>
+              <h3 class="card-title"><span class="blank">강의 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 모든 강의 -->
+    <section class="sec wrap qall" id="all-lecture">
+      <div class="sec-head"><h2>모든 강의</h2></div>
+      <div class="qgrid">
+        <article class="card">
         <a href="detail.html" class="card-link">
           <div class="card-thumb">
-            <!-- 썸네일 : 대표 강의 영상 장면(assets/ceo-poster.jpg) 위에 문구 -->
             <div class="tb tb--ceo">
               <img class="tb-photo" src="assets/ceo-poster.jpg" alt="">
               <p class="tb-eyebrow"><b>180억</b> 미디어 회사 CEO의</p>
@@ -272,103 +715,254 @@
           </div>
         </a>
         <button type="button" class="card-like" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.3 1.1 4.1 2.3.8-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
-      </article>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">강의 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">강사명</span></p>
+              <h3 class="card-title"><span class="blank">강의 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">강의 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">강사명</span></p>
+              <h3 class="card-title"><span class="blank">강의 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">강의 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">강사명</span></p>
+              <h3 class="card-title"><span class="blank">강의 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">강의 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">강사명</span></p>
+              <h3 class="card-title"><span class="blank">강의 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">강의 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">강사명</span></p>
+              <h3 class="card-title"><span class="blank">강의 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">강의 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <p class="card-by"><span class="blank">강사명</span></p>
+              <h3 class="card-title"><span class="blank">강의 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
+              <p class="card-price"><span class="blank">판매가</span></p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+  </div>
 
-      <article class="card">
-        <a href="detail.html" class="card-link">
-          <div class="card-thumb"><div class="ph">강의 썸네일 자리<small>1040 × 650</small></div></div>
-          <div class="card-body">
-            <p class="card-by"><span class="blank">강사명</span></p>
-            <h3 class="card-title"><span class="blank">강의 제목</span></h3>
-            <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
-            <p class="card-price"><span class="blank">판매가</span></p>
-          </div>
-        </a>
-      </article>
-      <article class="card">
-        <a href="detail.html" class="card-link">
-          <div class="card-thumb"><div class="ph">강의 썸네일 자리<small>1040 × 650</small></div></div>
-          <div class="card-body">
-            <p class="card-by"><span class="blank">강사명</span></p>
-            <h3 class="card-title"><span class="blank">강의 제목</span></h3>
-            <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
-            <p class="card-price"><span class="blank">판매가</span></p>
-          </div>
-        </a>
-      </article>
-      <article class="card">
-        <a href="detail.html" class="card-link">
-          <div class="card-thumb"><div class="ph">강의 썸네일 자리<small>1040 × 650</small></div></div>
-          <div class="card-body">
-            <p class="card-by"><span class="blank">강사명</span></p>
-            <h3 class="card-title"><span class="blank">강의 제목</span></h3>
-            <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>수강 <span class="blank">OO</span>명</p>
-            <p class="card-price"><span class="blank">판매가</span></p>
-          </div>
-        </a>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ===== 무료 자료 베스트 ===== -->
-  <section class="sec wrap" id="sec-free" data-rail>
-    <div class="sec-head">
-      <h2>무료 자료 베스트</h2>
-      <div class="sec-ctrl">
-        <button type="button" class="r-prev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <a href="list.html?cat=free">모두보기</a>
-        <button type="button" class="r-next" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="qgroup" id="q-free" data-q="free" hidden>
+    <!-- 무료자료 패키지 말풍선 -->
+    <div class="qpanel wrap">
+      <div class="qpanel-in">
+        <h2 class="qpanel-title">무료자료 패키지</h2>
+        <div class="qgrid">
+          <article class="card">
+            <!-- 묶음 패키지 (맨 앞) -->
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><div class="ph">무료자료 묶음 썸네일 자리<small>1040 × 650</small></div></div>
+              <div class="card-body">
+                <h3 class="card-title"><span class="blank">무료자료 묶음 이름</span></h3>
+                <p class="card-stat">자료 <span class="blank">O</span>개</p>
+                <p class="card-price free">무료</p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><div class="ph">포함 자료 썸네일 자리<small>1040 × 650</small></div></div>
+              <div class="card-body">
+                <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
+                <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
+                <p class="card-price free">무료</p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><div class="ph">포함 자료 썸네일 자리<small>1040 × 650</small></div></div>
+              <div class="card-body">
+                <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
+                <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
+                <p class="card-price free">무료</p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a href="detail.html" class="card-link">
+              <div class="card-thumb"><div class="ph">포함 자료 썸네일 자리<small>1040 × 650</small></div></div>
+              <div class="card-body">
+                <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
+                <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
+                <p class="card-price free">무료</p>
+              </div>
+            </a>
+          </article>
+        </div>
       </div>
     </div>
-    <div class="rail">
 
-      <article class="card">
-        <a href="detail.html" class="card-link">
-          <div class="card-thumb"><div class="ph">무료자료 썸네일 자리<small>1040 × 650</small></div></div>
-          <div class="card-body">
-            <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
-            <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
-            <p class="card-price free">무료</p>
-          </div>
-        </a>
-      </article>
+    <!-- ===== 무료 자료 베스트 ===== -->
+    <section class="sec wrap" id="sec-free" data-rail>
+      <div class="sec-head">
+        <h2>무료 자료 베스트</h2>
+        <div class="sec-ctrl">
+          <button type="button" class="r-prev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <a href="list.html?cat=free">모두보기</a>
+          <button type="button" class="r-next" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="rail">
 
-      <article class="card">
-        <a href="detail.html" class="card-link">
-          <div class="card-thumb"><div class="ph">무료자료 썸네일 자리<small>1040 × 650</small></div></div>
-          <div class="card-body">
-            <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
-            <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
-            <p class="card-price free">무료</p>
-          </div>
-        </a>
-      </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">무료자료 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
+              <p class="card-price free">무료</p>
+            </div>
+          </a>
+        </article>
 
-      <article class="card">
-        <a href="detail.html" class="card-link">
-          <div class="card-thumb"><div class="ph">무료자료 썸네일 자리<small>1040 × 650</small></div></div>
-          <div class="card-body">
-            <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
-            <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
-            <p class="card-price free">무료</p>
-          </div>
-        </a>
-      </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">무료자료 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
+              <p class="card-price free">무료</p>
+            </div>
+          </a>
+        </article>
 
-      <article class="card">
-        <a href="detail.html" class="card-link">
-          <div class="card-thumb"><div class="ph">무료자료 썸네일 자리<small>1040 × 650</small></div></div>
-          <div class="card-body">
-            <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
-            <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
-            <p class="card-price free">무료</p>
-          </div>
-        </a>
-      </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">무료자료 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
+              <p class="card-price free">무료</p>
+            </div>
+          </a>
+        </article>
 
-    </div>
-  </section>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">무료자료 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
+              <p class="card-price free">무료</p>
+            </div>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 모든 무료자료 -->
+    <section class="sec wrap qall" id="all-free">
+      <div class="sec-head"><h2>모든 무료자료</h2></div>
+      <div class="qgrid">
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">무료자료 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
+              <p class="card-price free">무료</p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">무료자료 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
+              <p class="card-price free">무료</p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">무료자료 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
+              <p class="card-price free">무료</p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">무료자료 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
+              <p class="card-price free">무료</p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">무료자료 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
+              <p class="card-price free">무료</p>
+            </div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="detail.html" class="card-link">
+            <div class="card-thumb"><div class="ph">무료자료 썸네일 자리<small>1040 × 650</small></div></div>
+            <div class="card-body">
+              <h3 class="card-title"><span class="blank">무료자료 제목</span></h3>
+              <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>받은 분 <span class="blank">OO</span>명</p>
+              <p class="card-price free">무료</p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+  </div>
 
   <!-- ===== 성공 사례관 ===== -->
   <section class="cases" id="sec-cases">
@@ -463,53 +1057,6 @@
     </div>
   </section>
 
-  <!-- ===== 인기 전자책 ===== -->
-  <section class="sec wrap" id="sec-ebook" data-rail>
-    <div class="sec-head">
-      <h2>인기 전자책</h2>
-      <div class="sec-ctrl">
-        <button type="button" class="r-prev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <a href="list.html?cat=ebook">모두보기</a>
-        <button type="button" class="r-next" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-    </div>
-    <div class="rail">
-      <article class="card">
-        <a href="detail.html" class="card-link">
-          <div class="card-thumb"><div class="ph">전자책 표지 자리<small>1040 × 650</small></div></div>
-          <div class="card-body">
-            <p class="card-by"><span class="blank">저자</span></p>
-            <h3 class="card-title"><span class="blank">전자책 제목</span></h3>
-            <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>구매 <span class="blank">OO</span>명</p>
-            <p class="card-price"><span class="blank">판매가</span></p>
-          </div>
-        </a>
-      </article>
-      <article class="card">
-        <a href="detail.html" class="card-link">
-          <div class="card-thumb"><div class="ph">전자책 표지 자리<small>1040 × 650</small></div></div>
-          <div class="card-body">
-            <p class="card-by"><span class="blank">저자</span></p>
-            <h3 class="card-title"><span class="blank">전자책 제목</span></h3>
-            <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>구매 <span class="blank">OO</span>명</p>
-            <p class="card-price"><span class="blank">판매가</span></p>
-          </div>
-        </a>
-      </article>
-      <article class="card">
-        <a href="detail.html" class="card-link">
-          <div class="card-thumb"><div class="ph">전자책 표지 자리<small>1040 × 650</small></div></div>
-          <div class="card-body">
-            <p class="card-by"><span class="blank">저자</span></p>
-            <h3 class="card-title"><span class="blank">전자책 제목</span></h3>
-            <p class="card-stat"><span class="star">★</span><span class="blank">0.0</span><i></i>구매 <span class="blank">OO</span>명</p>
-            <p class="card-price"><span class="blank">판매가</span></p>
-          </div>
-        </a>
-      </article>
-    </div>
-  </section>
-
   <!-- ===== 신청 현황 (나중에 구글 시트 신청 기록과 연결) ===== -->
   <section class="sec" id="sec-ticker">
     <div class="wrap sec-head sec-head--tight">
@@ -579,6 +1126,6 @@
 </a>
 
 
-<script src="js/home.js?v=202612130300"></script>
+<script src="js/home.js?v=202612131200"></script>
 </body>
 </html>

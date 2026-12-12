@@ -157,12 +157,37 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 /* 배너 양옆 대괄호 [ ] : 로고의 빈칸(블랭크)을 배너가 채우는 느낌. 옆 배너 가장자리까지 감싸도록 --peek 바깥 끝에 둠 (옆 배너가 잘린 곳은 대괄호 세로줄이 가려 줌)
    굵기 --br-w · 팔 길이 --br-arm · 위아래로 삐져나오는 길이 --br-out */
 .hero { --br-w: 10px; --br-arm: 30px; --br-out: 16px; } /* 2026-12-12 굵기 7 → 10 */
+/* 2026-12-13 '둥글게' : 테두리 대신 색 조각을 겹쳐 그려서 바깥 모서리 · 안쪽 모서리 · 팔 끝을 로고처럼 둥글게
+   (바깥 둥글기 = 굵기 × 1.5, 안쪽 = 굵기 × 0.5, 팔 끝 = 반원) */
 .hero-media::before, .hero-media::after {
   content: ""; position: absolute; z-index: 6; top: calc(-1 * var(--br-out)); bottom: calc(-1 * var(--br-out)); width: var(--br-arm);
-  border: var(--br-w) solid var(--navy); pointer-events: none;
+  pointer-events: none;
+  --bc: var(--navy); --bw: var(--br-w); --bf: calc(var(--br-w) * .5);
 }
-.hero-media::before { left: calc(-1 * var(--peek)); border-right: 0; border-radius: 8px 0 0 8px; }
-.hero-media::after { right: calc(-1 * var(--peek)); border-left: 0; border-radius: 0 8px 8px 0; }
+.hero-media::before {
+  left: calc(-1 * var(--peek));
+  border-radius: calc(var(--br-w) * 1.5) 0 0 calc(var(--br-w) * 1.5);
+  background:
+    radial-gradient(closest-side, var(--bc) calc(100% - .5px), #0000) right top / var(--bw) var(--bw) no-repeat,
+    radial-gradient(closest-side, var(--bc) calc(100% - .5px), #0000) right bottom / var(--bw) var(--bw) no-repeat,
+    radial-gradient(circle at 100% 100%, #0000 calc(var(--bf) - .5px), var(--bc) var(--bf)) left var(--bw) top var(--bw) / var(--bf) var(--bf) no-repeat,
+    radial-gradient(circle at 100% 0, #0000 calc(var(--bf) - .5px), var(--bc) var(--bf)) left var(--bw) bottom var(--bw) / var(--bf) var(--bf) no-repeat,
+    linear-gradient(var(--bc) 0 0) left top / calc(100% - var(--bw) / 2) var(--bw) no-repeat,
+    linear-gradient(var(--bc) 0 0) left bottom / calc(100% - var(--bw) / 2) var(--bw) no-repeat,
+    linear-gradient(var(--bc) 0 0) left top / var(--bw) 100% no-repeat;
+}
+.hero-media::after {
+  right: calc(-1 * var(--peek));
+  border-radius: 0 calc(var(--br-w) * 1.5) calc(var(--br-w) * 1.5) 0;
+  background:
+    radial-gradient(closest-side, var(--bc) calc(100% - .5px), #0000) left top / var(--bw) var(--bw) no-repeat,
+    radial-gradient(closest-side, var(--bc) calc(100% - .5px), #0000) left bottom / var(--bw) var(--bw) no-repeat,
+    radial-gradient(circle at 0 100%, #0000 calc(var(--bf) - .5px), var(--bc) var(--bf)) right var(--bw) top var(--bw) / var(--bf) var(--bf) no-repeat,
+    radial-gradient(circle at 0 0, #0000 calc(var(--bf) - .5px), var(--bc) var(--bf)) right var(--bw) bottom var(--bw) / var(--bf) var(--bf) no-repeat,
+    linear-gradient(var(--bc) 0 0) right top / calc(100% - var(--bw) / 2) var(--bw) no-repeat,
+    linear-gradient(var(--bc) 0 0) right bottom / calc(100% - var(--bw) / 2) var(--bw) no-repeat,
+    linear-gradient(var(--bc) 0 0) right top / var(--bw) 100% no-repeat;
+}
 .hero-view { position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--peek)); right: calc(-1 * var(--peek)); overflow: hidden; }
 .hero-track { display: flex; gap: var(--slide-gap); height: 100%; transition: transform .7s cubic-bezier(.6, .05, .25, 1); }
 .hero.no-anim .hero-track, .hero.no-anim .hw, .hero.no-anim .slide { transition: none; }
@@ -242,6 +267,24 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .quick .ico--blue svg { color: var(--brand); }
 .quick a:hover .ico { transform: translateY(-3px); background: #eeeeee; }
 
+/* ---------- 바로가기 아래 (아이콘 4개 = 탭) : 묶음(.qgroup) = 패키지 말풍선 → OO 베스트 → 모든 OO ---------- */
+.qgroup[hidden] { display: none; }
+.qpanel { margin-top: 22px; }
+.qpanel-in { position: relative; padding: 28px 28px 34px; border-radius: 20px; background: #fafafa; border: 1px solid #eee; animation: qpIn .28s ease; }
+/* 위쪽 작은 꼭지 : 고른 아이콘 아래를 가리킴 (위치는 js 가 --qp-x 로) */
+.qpanel-in::before {
+  content: ""; position: absolute; top: -9px; left: var(--qp-x, 50%); width: 16px; height: 16px; margin-left: -8px;
+  background: inherit; border-left: 1px solid; border-top: 1px solid; border-color: inherit; transform: rotate(45deg);
+}
+.qpanel-title { margin-bottom: 20px; font-size: 24px; font-weight: 700; line-height: 32px; color: var(--navy); }
+/* 상품 4개씩 (말풍선 · 모든 OO 같이 씀) */
+.qgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 20px; }
+.qall .sec-head { margin-bottom: 18px; }
+/* 칸이 좁을 때(폰 2줄) 할인 가격이 카드 밖으로 삐져나가지 않게 : 원래 가격(줄 그은 것)은 자리가 모자라면 다음 줄로 */
+.qgrid .card-price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
+.qgrid .card-off, .qgrid .card-was { margin: 0; }
+@keyframes qpIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
 /* =========================================================
    섹션 공통 · 가로 슬라이드
    ========================================================= */
@@ -294,6 +337,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .card-was { margin-left: 8px; font-size: 13px; color: #a3a3a3; }
 /* 움직이는 썸네일(영상) : 칸에 꽉 채움 */
 .card-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* 멈춘 그림 썸네일 : 칸에 꽉 채움 */
+.card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- 카드 썸네일 구성 (썸네일 폭 기준 cqw) ---------- */
 .tb { position: absolute; inset: 0; padding: 7cqw 7cqw; overflow: hidden; }
@@ -560,6 +605,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 }
 
 @media (max-width: 1023px) {
+  .qgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* 첫 화면 (태블릿) : 문구 왼쪽 · 배너 오른쪽은 그대로, 글자와 간격만 줄임 */
   .hero .hero-in { padding-top: 44px; padding-bottom: 56px; }
   .hero { --peek: 30px; --slide-gap: 8px; --br-w: 7px; --br-arm: 20px; --br-out: 11px; }
@@ -619,6 +665,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   .quick a { min-width: 0; font-size: 13px; }
   .quick .ico { width: 60px; height: 60px; border-radius: 14px; }
   .quick .ico svg { width: 34px; height: 34px; }
+  .qpanel { margin-top: 18px; }
+  .qpanel-in { padding: 20px 16px 24px; border-radius: 16px; }
+  .qpanel-title { margin-bottom: 14px; font-size: 20px; line-height: 28px; }
+  .qgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .qgrid .card-body { padding-top: 12px; }
 
   /* 섹션 */
   .sec, #sec-live { padding-top: 50px; }
@@ -686,6 +737,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-track, .rail, .hw, .slide { transition: none; scroll-behavior: auto; }
+  .qpanel-in { animation: none; }
   .ticker-track { animation: none; }
   .gh.is-compact { animation: none; }
 }

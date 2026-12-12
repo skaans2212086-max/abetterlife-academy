@@ -183,11 +183,10 @@
     update();
   });
 
-  /* ---------- 찜하기 ---------- */
-  document.querySelectorAll('.card-like').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') !== 'true');
-    });
+  /* ---------- 찜하기 (바로가기 아래 상품 칸에 복사된 카드도 되도록 페이지 전체에서 받음) ---------- */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.card-like');
+    if (btn) btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') !== 'true');
   });
 
   /* ---------- 영상 카드: 누르면 그 자리에서 재생 ---------- */
@@ -237,6 +236,51 @@
     });
     noteBtn[1].addEventListener('click', function () { note.classList.add('gone'); });
   }
+})();
+
+/* ---------- 바로가기 아이콘 = 탭 (2026-12-13)
+   수익화 라이브를 뺀 4개(프로그램 · 전자책 · 초효율 강의 · 무료자료)를 누르면 다른 페이지로 넘어가지 않고,
+   아이콘 아래 묶음(#q-분류 : 패키지 말풍선 → OO 베스트 → 모든 OO)이 그 분류 것으로 바뀜. 처음엔 프로그램.
+   고른 분류는 주소 끝 ?tab= 에 남겨서, 상품을 보고 뒤로 오면 보던 분류 그대로 ---------- */
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.quick a[data-q]'));
+  if (!tabs.length) return;
+  function group(tab) { return document.getElementById('q-' + tab.getAttribute('data-q')); }
+  function current() { return tabs.filter(function (t) { return t.getAttribute('aria-current') === 'true'; })[0] || tabs[0]; }
+  function pointTo(tab) { /* 말풍선 꼭지를 고른 아이콘 가운데로 */
+    var box = group(tab).querySelector('.qpanel-in');
+    var ico = tab.querySelector('.ico').getBoundingClientRect();
+    box.style.setProperty('--qp-x', (ico.left + ico.width / 2 - box.getBoundingClientRect().left) + 'px');
+  }
+  function show(tab, byClick) {
+    tabs.forEach(function (t) {
+      if (t === tab) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+      group(t).hidden = t !== tab;
+    });
+    pointTo(tab);
+    window.dispatchEvent(new Event('resize')); /* 새로 보이는 베스트 줄의 이전 · 다음 버튼 상태 다시 계산 */
+    try {
+      var u = new URL(location.href);
+      if (tab === tabs[0]) u.searchParams.delete('tab'); else u.searchParams.set('tab', tab.getAttribute('data-q'));
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+    /* 폰처럼 아이콘 줄이 화면 아래쪽이라 말풍선이 안 보이면, 아이콘 줄이 화면 위에 오게 부드럽게 올림 */
+    if (byClick && group(tab).getBoundingClientRect().top > window.innerHeight - 220) {
+      var gh = document.getElementById('gh');
+      var top = document.querySelector('.quick ul').getBoundingClientRect().top + window.scrollY - (gh ? gh.offsetHeight : 60) - 14;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+  }
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (tab !== current() || group(tab).hidden) show(tab, true);
+    });
+  });
+  var want = null;
+  try { want = new URLSearchParams(location.search).get('tab'); } catch (e) {}
+  show(tabs.filter(function (t) { return t.getAttribute('data-q') === want; })[0] || tabs[0], false);
+  window.addEventListener('resize', function () { pointTo(current()); });
 })();
 
 /* 상품 카드 움직이는 썸네일 : 컴퓨터에서 '동작 줄이기'를 켜 둔 사람에게는 멈춘 그림만 */
