@@ -192,6 +192,18 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .slide-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 
 /* AI 활용법 배너 — 사용자가 준 배너(1876×412)에서 사람만 빼고 코드로 다시 그림. 배경 색 띠는 원본 실측 색 */
+/* 배너 2 : 컨텐츠 마케팅 강의 — 영상 장면 사진(오른쪽 대표님이 보이게) + 왼쪽 어둡게 + 글자 왼쪽 아래 */
+.slide--ceo { background: #10141d; }
+.slide--ceo .slide-img { object-position: right center; }
+.slide--ceo::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(9, 13, 22, .92) 0%, rgba(9, 13, 22, .78) 42%, rgba(9, 13, 22, .15) 72%, rgba(9, 13, 22, 0) 100%), linear-gradient(0deg, rgba(9, 13, 22, .55) 0%, rgba(9, 13, 22, 0) 45%);
+}
+.slide--ceo .slide-copy { top: auto; bottom: 8cqw; transform: none; max-width: 64cqw; }
+.slide--ceo .slide-eyebrow { margin: 0; font-size: max(13px, 3.9cqw); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; color: rgba(255, 255, 255, .88); }
+.slide--ceo .slide-eyebrow b { font-weight: 800; color: #7cc0ff; }
+.slide--ceo h2 { margin-top: 1.4cqw; font-size: max(20px, 6.4cqw); font-weight: 800; line-height: 1.2; letter-spacing: -.03em; color: #fff; }
+
 .slide--ai {
   background:
     linear-gradient(146.5deg, #198297 -.7%, #198196 2.4%, #187c91 7.3%, #17768b 11.8%, #156d82 16.8%, #146173 22.6%,
