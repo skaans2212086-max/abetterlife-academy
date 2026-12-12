@@ -67,7 +67,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   align-items: center; column-gap: 79px;
 }
 /* 로고 : [ ] 표시(assets/logo-blank-mark.svg) + 글자 '블랭크' */
-.gh-logo { grid-area: logo; display: flex; align-items: center; gap: 8px; height: 92px; }
+.gh-logo { grid-area: logo; display: flex; align-items: center; gap: 10px; height: 92px; }
 .gh-logo .mark { width: 36px; }
 .gh-logo .word { font-size: 27px; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--navy); }
 .gh-logo .acad {
@@ -522,7 +522,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .ft-info { margin-top: 25.5px; font-size: 15px; line-height: 29px; color: #999; }
 .ft-info i { display: inline-block; width: 1px; height: 12px; margin: 0 8px; background: #bbb; vertical-align: -1px; }
 .ft-copy { margin-top: 12px; font-size: 13px; color: #aaa; }
-.ft-logo { display: flex; align-items: center; gap: 7px; margin-right: 93px; height: 42px; }
+.ft-logo { display: flex; align-items: center; gap: 9px; margin-right: 93px; height: 42px; }
 .ft-logo .mark { width: 30px; }
 .ft-logo .word { font-size: 23px; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--navy); }
 
