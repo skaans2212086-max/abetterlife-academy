@@ -1,0 +1,119 @@
+/* =========================================================
+   블랭크 — 상품 목록 페이지 (홈 '모두보기'로 들어오는 곳)
+   머리글 · 바닥글 · 카드 사진 칸 · 찜 버튼은 home.css 것을 같이 씀
+   크기 · 간격은 사용자가 준 레퍼런스(교육 플랫폼 목록 페이지) 실측값
+   ========================================================= */
+.lp-page {
+  --lp-accent: #1ac7e3;   /* 배너 위 작은 글씨 색 */
+  --lp-orange: #ff6a00;   /* 분류 표시 (강의 · 전자책 …) */
+  --lp-new: #ff4d4d;      /* New 표시 */
+}
+
+/* ---------- 위쪽 어두운 배너 : 높이 240 ---------- */
+.lp-head {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; height: 240px; text-align: center;
+  background:
+    radial-gradient(90% 160% at 22% -40%, rgba(132, 160, 190, .30), transparent 60%),
+    linear-gradient(118deg, transparent 34%, rgba(160, 186, 212, .16) 44%, transparent 53%),
+    linear-gradient(118deg, transparent 55%, rgba(120, 150, 178, .10) 63%, transparent 72%),
+    radial-gradient(70% 120% at 85% 130%, rgba(70, 100, 130, .35), transparent 60%),
+    linear-gradient(180deg, #172433 0%, #0c141e 100%);
+}
+.lp-head::before { /* 은은한 결 */
+  content: ""; position: absolute; inset: 0; opacity: .22; mix-blend-mode: overlay; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.lp-head .wrap { position: relative; width: 100%; }
+.lp-desc { font-size: 16px; font-weight: 500; line-height: 25.6px; color: var(--lp-accent); }
+.lp-title { font-size: 32px; font-weight: 700; line-height: 51.2px; color: #e6e6e6; letter-spacing: 0; }
+.lp-head .blank { background: rgba(255, 214, 64, .22); color: #ffe27a; box-shadow: inset 0 -2px 0 #ffd23f; }
+.hide-blanks .lp-head .blank { background: none; box-shadow: none; color: inherit; }
+
+/* 머리글 메뉴 : 지금 보고 있는 분류는 파란색 */
+.gh-nav > a[aria-current="page"], .dd-btn[aria-current="page"] { color: var(--brand); }
+
+/* ---------- 정렬 (최신순 | 판매순) ---------- */
+.lp-sort { display: flex; margin-top: 48px; }
+.lp-sort li { position: relative; display: flex; align-items: center; margin-right: 20px; }
+.lp-sort li + li { padding-left: 20px; }
+.lp-sort li + li::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 20px; background: #ccc; transform: translateY(-50%); }
+.lp-sort button { font-size: 18px; line-height: 18px; font-weight: 400; color: #ccc; transition: color .15s; }
+.lp-sort button:hover { color: #9a9a9a; }
+.lp-sort button[aria-pressed="true"] { font-weight: 700; color: var(--navy); }
+
+/* ---------- 상품 목록 : 3줄 · 카드 360 (사진 360 × 225) ---------- */
+.lp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 48px; }
+.lp-card[hidden] { display: none; }
+.lp-card .card-like { top: 8px; right: 8px; }
+.lp-body { margin-top: 19px; }
+.lp-by { font-size: 12px; line-height: 14.4px; color: var(--link); }
+.lp-name {
+  margin-top: 10px; font-size: 18px; font-weight: 700; line-height: 25.2px; color: #222;
+  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+}
+.lp-price { margin-top: 10px; font-size: 18px; line-height: 21.6px; color: #222; }
+.lp-price small { font-size: 12px; }
+.lp-price.free { color: var(--point); }
+.lp-stat { margin-top: 12px; font-size: 13px; line-height: 15.6px; color: #8f8f8f; }
+.lp-stat .star { margin-right: 3px; color: #fbbf24; font-size: 15px; }
+.lp-stat i { display: inline-block; width: 1px; height: 11px; margin: 0 6px 0 8px; background: #cfcfcf; vertical-align: -1px; }
+.lp-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+.lp-badges:empty { display: none; }
+.lp-badge {
+  padding: 2px 5px; border: 1px solid var(--lp-orange); border-radius: 3px;
+  font-size: 14px; font-weight: 700; line-height: 18px; color: var(--lp-orange);
+}
+.lp-badge--new { border-color: var(--lp-new); background: var(--lp-new); color: #fff; font-family: Montserrat, "Pretendard", sans-serif; }
+
+/* ---------- 쪽 번호 ---------- */
+.lp-pager { display: flex; justify-content: center; margin-top: 48px; }
+.lp-pager button {
+  display: grid; place-items: center; width: 48px; height: 48px; margin: 0 6px; border-radius: 8px;
+  font-size: 16px; color: #222; transition: background .15s;
+}
+.lp-pager button:hover:not(:disabled):not([aria-current]) { background: #f5f6f8; }
+.lp-pager button[aria-current="page"] { background: #f0f4fc; color: #376dd5; font-weight: 600; }
+.lp-pager button:disabled { color: #c4c7cf; cursor: default; }
+.lp-pager svg { width: 22px; height: 22px; stroke-width: 1.6; }
+
+.lp-empty { margin-top: 48px; padding: 80px 0; text-align: center; font-size: 15px; color: #8f8f8f; }
+
+/* =========================================================
+   반응형 (레퍼런스와 같게 : 992 아래 2줄, 767 아래 폰 크기)
+   ========================================================= */
+@media (max-width: 991px) {
+  .lp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-pager button { width: 32px; height: 32px; }
+  .lp-pager svg { width: 18px; height: 18px; }
+}
+@media (max-width: 767px) {
+  .lp-head { height: 130px; }
+  .lp-desc { margin-bottom: 10px; font-size: 12px; line-height: 19.2px; }
+  .lp-title { font-size: 16px; line-height: 22.4px; }
+
+  .lp-sort { margin-top: 28px; }
+  .lp-sort li { margin-right: 10px; }
+  .lp-sort li + li { padding-left: 10px; }
+  .lp-sort li + li::before { height: 10px; }
+  .lp-sort button { font-size: 12px; line-height: 12px; }
+
+  .lp-grid { gap: 28px 12px; margin-top: 28px; }
+  .lp-card .card-like { top: 2px; right: 2px; width: 34px; height: 34px; }
+  .lp-card .card-like svg { width: 26px; height: 26px; }
+  .lp-card .ph { font-size: 12px; }
+  .lp-card .ph small { font-size: 11px; }
+  .lp-by { font-size: 11px; line-height: 13.2px; }
+  .lp-name { margin-top: 4px; font-size: 12px; line-height: 16.8px; }
+  .lp-price { margin-top: 4px; font-size: 14px; line-height: 19.8px; }
+  .lp-price small, .lp-price .card-was { font-size: 11px; }
+  .lp-price .card-was { margin-left: 5px; }
+  .lp-price .card-off { margin-right: 4px; }
+  .lp-stat { margin-top: 8px; font-size: 11px; line-height: 13.2px; }
+  .lp-stat .star { font-size: 12px; }
+  .lp-stat i { height: 9px; margin: 0 4px 0 6px; vertical-align: 0; }
+  .lp-badges { gap: 4px; margin-top: 6px; }
+  .lp-badge { padding: 1px 4px; font-size: 11px; line-height: 16px; }
+
+  .lp-pager { margin-top: 36px; }
+}

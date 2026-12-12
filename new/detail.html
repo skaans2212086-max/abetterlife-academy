@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>상품 상세 · 블랭크</title>
+<meta name="description" content="블랭크 상품 상세 페이지.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/home.css?v=202612122010">
+<link rel="stylesheet" href="css/detail.css?v=202612121810">
+</head>
+<body class="pd-page">
+
+<!-- ===== 헤더 (시안 1과 같음) ===== -->
+<div class="gh-wrap">
+  <header class="gh" id="gh">
+    <div class="wrap gh-in">
+      <a class="gh-logo" href="index.html" aria-label="블랭크 홈">
+        <img class="mark" src="assets/logo-blank-mark.svg" alt="">
+        <span class="word">블랭크</span>
+      </a>
+
+      <form class="gh-search" role="search" id="ghSearch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" placeholder="릴스, 블로그 강의 찾기" aria-label="강의·자료 검색">
+      </form>
+
+      <div class="gh-util">
+        <button type="button" class="gh-search-btn" id="ghSearchBtn" aria-label="검색 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <a href="#" class="gh-login">로그인</a>
+      </div>
+
+      <nav class="gh-nav" aria-label="주요 메뉴">
+        <a href="list.html?cat=lecture">강의</a>
+        <a href="list.html?cat=ebook">전자책</a>
+        <a href="detail.html" class="pre-bar">1:1 맞춤 교육</a>
+        <span class="gh-bar" aria-hidden="true"></span>
+        <div class="dd" id="dd">
+          <a href="list.html?cat=free" class="dd-btn" aria-haspopup="true">무료자료
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </a>
+          <div class="dd-menu">
+            <a href="detail.html"><span class="blank">무료자료 이름 1</span></a>
+            <a href="detail.html"><span class="blank">무료자료 이름 2</span></a>
+            <a href="detail.html"><span class="blank">무료자료 이름 3</span></a>
+            <a href="detail.html"><span class="blank">무료자료 이름 4</span></a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<!-- 아이콘 모음 (화면에는 안 보임) -->
+<svg class="pd-sprite" aria-hidden="true" focusable="false">
+  <symbol id="icPlay" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="icCheck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="icDown" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="icNext" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="icPrev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="icArrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="icUp" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="icStar" viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+</svg>
+
+<main class="pd">
+  <!-- 뒤로가기 : 사이트 안에서 들어왔으면 바로 전 페이지로, 밖에서 바로 들어왔으면 홈으로 (js/detail.js 맨 아래) -->
+  <div class="wrap pd-backbar">
+    <a class="pd-back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>뒤로가기</a>
+  </div>
+  <div class="wrap pd-layout">
+
+    <!-- ===== 왼쪽 : 대표 영상 · 실제 결과물 · 구매 후기 ===== -->
+    <div class="pd-media">
+      <div class="pd-stage">
+        <div class="ph ph--dark">대표 영상 자리<small>가로 16:9 · 프로그램 사용 화면</small></div>
+      </div>
+
+      <section class="pd-results" aria-labelledby="pdResultsTitle">
+        <h2 class="pd-h-results" id="pdResultsTitle">실제 결과물 <span class="pd-num" id="pdResultsNum">8</span></h2>
+        <div class="pd-results-box">
+          <ul class="pd-results-list" id="pdResults">
+            <li><button type="button" class="pd-result" aria-label="결과물 1 보기"><span class="ph">결과물 1<small>세로 9:16</small></span><span class="pd-play"><svg><use href="#icPlay"/></svg></span></button></li>
+            <li><button type="button" class="pd-result" aria-label="결과물 2 보기"><span class="ph">결과물 2<small>세로 9:16</small></span><span class="pd-play"><svg><use href="#icPlay"/></svg></span></button></li>
+            <li><button type="button" class="pd-result" aria-label="결과물 3 보기"><span class="ph">결과물 3<small>세로 9:16</small></span><span class="pd-play"><svg><use href="#icPlay"/></svg></span></button></li>
+            <li><button type="button" class="pd-result" aria-label="결과물 4 보기"><span class="ph">결과물 4<small>세로 9:16</small></span><span class="pd-play"><svg><use href="#icPlay"/></svg></span></button></li>
+            <li><button type="button" class="pd-result" aria-label="결과물 5 보기"><span class="ph">결과물 5<small>세로 9:16</small></span><span class="pd-play"><svg><use href="#icPlay"/></svg></span></button></li>
+            <li><button type="button" class="pd-result" aria-label="결과물 6 보기"><span class="ph">결과물 6<small>세로 9:16</small></span><span class="pd-play"><svg><use href="#icPlay"/></svg></span></button></li>
+            <li><button type="button" class="pd-result" aria-label="결과물 7 보기"><span class="ph">결과물 7<small>세로 9:16</small></span><span class="pd-play"><svg><use href="#icPlay"/></svg></span></button></li>
+            <li><button type="button" class="pd-result" aria-label="결과물 8 보기"><span class="ph">결과물 8<small>세로 9:16</small></span><span class="pd-play"><svg><use href="#icPlay"/></svg></span></button></li>
+          </ul>
+          <button type="button" class="pd-arrow pd-arrow--prev" id="pdResultsPrev" aria-label="이전 결과물"><svg><use href="#icPrev"/></svg></button>
+          <button type="button" class="pd-arrow pd-arrow--next" id="pdResultsNext" aria-label="다음 결과물"><svg><use href="#icNext"/></svg></button>
+        </div>
+      </section>
+
+      <!-- 구매 후기 : 실제 후기가 생기면 채움 (가짜 후기 넣지 말 것) -->
+      <section class="pd-reviews" aria-labelledby="pdReviewsTitle">
+        <h2 class="pd-h-results" id="pdReviewsTitle">구매 후기 <span class="pd-num"><span class="blank">0</span></span></h2>
+        <div class="pd-review-grid">
+          <article class="pd-review">
+            <div class="pd-stars" aria-label="별점"><svg><use href="#icStar"/></svg><svg><use href="#icStar"/></svg><svg><use href="#icStar"/></svg><svg><use href="#icStar"/></svg><svg><use href="#icStar"/></svg></div>
+            <p class="pd-review-text"><span class="blank">실제 구매 후기 1 (받은 후기만)</span></p>
+            <p class="pd-review-who"><span class="blank">작성자</span> · <span class="blank">날짜</span></p>
+          </article>
+          <article class="pd-review">
+            <div class="pd-stars" aria-label="별점"><svg><use href="#icStar"/></svg><svg><use href="#icStar"/></svg><svg><use href="#icStar"/></svg><svg><use href="#icStar"/></svg><svg><use href="#icStar"/></svg></div>
+            <p class="pd-review-text"><span class="blank">실제 구매 후기 2 (받은 후기만)</span></p>
+            <p class="pd-review-who"><span class="blank">작성자</span> · <span class="blank">날짜</span></p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== 오른쪽 : 구매 상자 (PC에서는 화면을 따라다님) ===== -->
+    <aside class="pd-aside" id="purchase" aria-label="구매 정보">
+      <div class="pd-card">
+        <p class="pd-cat"><span class="blank">분류 · 분류 · 분류</span></p>
+        <h1 class="pd-title"><span class="blank">상품 이름</span></h1>
+
+        <div class="pd-price pd-price--detail">
+          <span class="pd-compare"><span class="sr">원래 가격</span><span class="blank">000,000원</span></span>
+          <span class="pd-discount"><span class="sr">할인율</span><span class="blank">00%</span></span>
+          <span class="pd-amount"><span class="blank">000,000원</span></span>
+        </div>
+        <p class="pd-coupon"><span class="blank">쿠폰 · 혜택 한 줄</span></p>
+
+        <div class="pd-includes">
+          <h2>포함 내용</h2>
+          <ul>
+            <li><svg><use href="#icCheck"/></svg><span><span class="blank">포함 내용 1</span></span></li>
+            <li><svg><use href="#icCheck"/></svg><span><span class="blank">포함 내용 2</span></span></li>
+            <li><svg><use href="#icCheck"/></svg><span><span class="blank">포함 내용 3</span></span></li>
+            <li><svg><use href="#icCheck"/></svg><span><span class="blank">포함 내용 4</span></span></li>
+          </ul>
+        </div>
+
+        <section class="pd-spec" aria-labelledby="pdSpecTitle">
+          <h2 id="pdSpecTitle">필요 사양</h2>
+          <div class="pd-spec-lead">
+            <p class="pd-spec-main"><span class="blank">사용 환경 한 줄 안내</span></p>
+            <p class="pd-spec-sub"><span class="blank">필요한 유료 서비스 등 보충 설명</span></p>
+          </div>
+
+          <div class="pd-tabs" role="tablist" aria-label="운영체제">
+            <button type="button" role="tab" id="tabWin" aria-selected="true" aria-controls="specWin">Windows</button>
+            <button type="button" role="tab" id="tabMac" aria-selected="false" aria-controls="specMac" tabindex="-1">Mac</button>
+          </div>
+          <div class="pd-tabpanel" id="specWin" role="tabpanel" aria-labelledby="tabWin">
+            <table class="pd-table">
+              <thead><tr><th scope="col">항목</th><th scope="col">권장 사양</th><th scope="col" class="min">최소 사양</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">OS 버전</th><td><span class="blank">권장</span></td><td><span class="blank">최소</span></td></tr>
+                <tr><th scope="row">메모리(RAM)</th><td><span class="blank">권장</span></td><td><span class="blank">최소</span></td></tr>
+                <tr><th scope="row">저장 공간</th><td><span class="blank">권장</span></td><td><span class="blank">최소</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pd-tabpanel" id="specMac" role="tabpanel" aria-labelledby="tabMac" hidden>
+            <table class="pd-table">
+              <thead><tr><th scope="col">항목</th><th scope="col">권장 사양</th><th scope="col" class="min">최소 사양</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">OS 버전</th><td><span class="blank">권장</span></td><td><span class="blank">최소</span></td></tr>
+                <tr><th scope="row">메모리(RAM)</th><td><span class="blank">권장</span></td><td><span class="blank">최소</span></td></tr>
+                <tr><th scope="row">저장 공간</th><td><span class="blank">권장</span></td><td><span class="blank">최소</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="pd-spec-note"><span class="blank">처리 시간 등 참고 안내</span></p>
+
+          <div class="pd-prep">
+            <h3>설치 및 기능별 준비</h3>
+            <table class="pd-table pd-table--prep">
+              <tbody>
+                <tr><th scope="row">기본 설치</th><td><span class="blank">설치에 필요한 것</span></td></tr>
+                <tr><th scope="row">기능별 준비</th><td><span class="blank">기능별로 필요한 것</span></td></tr>
+                <tr><th scope="row"><span class="blank">항목</span></th><td><span class="blank">안내</span></td></tr>
+                <tr><th scope="row">처리 시간</th><td><span class="blank">처리 시간 안내</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pd-account">
+            <h3>필요한 계정</h3>
+            <p><span class="blank">필요한 계정 안내</span></p>
+          </div>
+        </section>
+
+        <div class="pd-btns">
+          <a class="pd-btn pd-btn--buy" href="#">구매하기</a>
+          <a class="pd-btn pd-btn--ask" href="https://open.kakao.com/o/gZ85spTi" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
+        </div>
+        <ul class="pd-guide">
+          <li><span class="blank">구매 안내 1</span></li>
+          <li><span class="blank">구매 안내 2</span></li>
+        </ul>
+      </div>
+
+      <!-- 자주 묻는 질문 : PC는 여기, 폰·태블릿은 상세 소개 아래로 자동 이동 -->
+      <section class="pd-faq" id="pdFaq" aria-labelledby="pdFaqTitle">
+        <h2 class="pd-h2" id="pdFaqTitle">자주 묻는 질문</h2>
+        <div class="pd-faq-list">
+          <details><summary><span><span class="blank">질문 1</span></span><svg><use href="#icDown"/></svg></summary><p><span class="blank">답변 1</span></p></details>
+          <details><summary><span><span class="blank">질문 2</span></span><svg><use href="#icDown"/></svg></summary><p><span class="blank">답변 2</span></p></details>
+          <details><summary><span><span class="blank">질문 3</span></span><svg><use href="#icDown"/></svg></summary><p><span class="blank">답변 3</span></p></details>
+          <details><summary><span><span class="blank">질문 4</span></span><svg><use href="#icDown"/></svg></summary><p><span class="blank">답변 4</span></p></details>
+          <details><summary><span><span class="blank">질문 5</span></span><svg><use href="#icDown"/></svg></summary><p><span class="blank">답변 5</span></p></details>
+          <details><summary><span><span class="blank">질문 6</span></span><svg><use href="#icDown"/></svg></summary><p><span class="blank">답변 6</span></p></details>
+          <details><summary><span><span class="blank">질문 7</span></span><svg><use href="#icDown"/></svg></summary><p><span class="blank">답변 7</span></p></details>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ===== 아래 : 상세 소개 (검정 바탕 긴 소개) ===== -->
+    <div class="pd-body">
+      <div class="pd-doc">
+
+        <!-- 1. 첫 화면 -->
+        <section class="d-hero">
+          <i class="d-star" style="--x:594;--y:316;--s:41"></i>
+          <i class="d-star" style="--x:101;--y:163;--s:31"></i>
+          <i class="d-star" style="--x:122;--y:383;--s:31"></i>
+          <i class="d-star" style="--x:554;--y:70;--s:24"></i>
+          <div class="d-hero-in">
+            <div class="d-hero-text">
+              <p class="d-hero-eyebrow"><span class="blank">작은 제목 (한 줄 소개)</span></p>
+              <h2 class="d-display">
+                <span class="d-fade"><span class="blank">큰 제목 첫째 줄</span></span>
+                <span class="d-fade"><span class="blank">큰 제목 둘째 줄</span></span>
+                <span class="d-fade"><span class="blank">큰 제목 셋째 줄</span></span>
+              </h2>
+            </div>
+            <div class="d-hero-frame"><div class="ph ph--dark">소개 영상 자리<small>가로 · 사용 화면</small></div></div>
+          </div>
+        </section>
+
+        <!-- 2. 이런 분들에게 필요합니다 (고민 말풍선) -->
+        <section class="d-worry">
+          <div class="d-worry-head">
+            <p class="d-skytext"><span class="blank">이런 분들에게 필요합니다</span></p>
+            <h2 class="d-title-tight"><span class="blank">고민 제목 첫째 줄</span><br><span class="blank">고민 제목 둘째 줄</span></h2>
+          </div>
+          <ul class="d-bubbles">
+            <li class="d-bubble-row" data-side="left"><span class="d-tail" aria-hidden="true"></span><span class="d-bubble"><span class="blank">고민 1</span></span></li>
+            <li class="d-bubble-row" data-side="right"><span class="d-bubble"><span class="blank">고민 2</span></span><span class="d-tail" aria-hidden="true"></span></li>
+            <li class="d-bubble-row" data-side="left"><span class="d-tail" aria-hidden="true"></span><span class="d-bubble"><span class="blank">고민 3</span></span></li>
+            <li class="d-bubble-row" data-side="right"><span class="d-bubble"><span class="blank">고민 4</span></span><span class="d-tail" aria-hidden="true"></span></li>
+          </ul>
+        </section>
+
+        <!-- 3. 그림 + 빛나는 질문 -->
+        <section class="d-ask">
+          <div class="d-ask-person"><div class="ph ph--dark">인물 그림 자리</div></div>
+          <p class="d-glow"><span class="blank">빛나는 질문 첫째 줄</span><br><span class="blank">둘째 줄</span></p>
+        </section>
+
+        <!-- 4. 결과 영상 (흰 판) -->
+        <section class="d-result is-light">
+          <svg class="d-curve" viewBox="0 0 720 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H720V110C540 110 410 128 360 220C310 128 180 110 0 110Z"/></svg>
+          <div class="d-result-panel">
+            <div class="d-result-in">
+              <div class="d-result-head">
+                <span class="d-sky"><span class="blank">강조 한 줄</span></span>
+                <h2 class="d-title-dark"><span class="blank">결과 제목 첫째 줄</span><br><span class="blank">결과 제목 둘째 줄</span></h2>
+              </div>
+              <div class="d-result-frame">
+                <div class="ph ph--dark">결과물 영상 자리<small>세로 영상</small></div>
+                <span class="d-play-mark" aria-hidden="true"><svg><use href="#icPlay"/></svg></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. 화면 소개 + 입력창 -->
+        <section class="d-templates">
+          <span class="d-burst" aria-hidden="true"></span>
+          <div class="d-templates-in">
+            <div class="d-templates-head">
+              <p class="d-eyebrow-soft"><span class="blank">작은 제목</span></p>
+              <h2 class="d-display">
+                <span class="d-sky" data-large><span class="blank">강조 제목</span></span>
+                <span><span class="blank">큰 제목</span></span>
+              </h2>
+            </div>
+            <div class="d-site-frame"><div class="ph">프로그램 화면 캡처 자리</div></div>
+          </div>
+          <div class="d-prompt">
+            <p class="d-prompt-text"><span class="blank">입력 예시 문장 첫째 줄</span><br><span class="blank">둘째 줄</span><span class="d-caret" aria-hidden="true"></span></p>
+            <span class="d-send" aria-hidden="true"><svg><use href="#icUp"/></svg></span>
+          </div>
+        </section>
+
+        <!-- 6. 만드는 순서 (STEP 1~4) -->
+        <section class="d-steps">
+          <div class="d-head" data-align="start">
+            <p class="d-eyebrow"><span class="blank">작은 제목</span></p>
+            <h2 class="d-title"><span class="blank">순서 제목 첫째 줄</span><br><span class="blank">둘째 줄</span></h2>
+          </div>
+          <div class="d-steps-stage">
+            <div class="d-typing-person"><div class="ph ph--dark">인물 그림 자리</div></div>
+            <div class="d-request">
+              <span class="d-request-tail" aria-hidden="true"></span>
+              <p class="d-request-bubble"><span class="blank">요청 예시 첫째 줄</span><br><span class="blank">둘째 줄</span><br><span class="blank">셋째 줄</span></p>
+            </div>
+            <ol class="d-step-list">
+              <li class="d-step"><span class="d-step-text"><span class="d-step-no">STEP 1</span><span class="d-step-body"><span class="blank">1단계 설명</span></span></span><span class="d-ico" aria-hidden="true"></span></li>
+              <li class="d-step"><span class="d-step-text"><span class="d-step-no">STEP 2</span><span class="d-step-body"><span class="blank">2단계 설명</span></span></span><span class="d-ico" aria-hidden="true"></span></li>
+              <li class="d-step"><span class="d-step-text"><span class="d-step-no">STEP 3</span><span class="d-step-body"><span class="blank">3단계 설명</span></span></span><span class="d-ico" aria-hidden="true"></span></li>
+              <li class="d-step"><span class="d-step-text"><span class="d-step-no">STEP 4</span><span class="d-step-body"><span class="blank">4단계 설명</span></span></span><span class="d-ico" aria-hidden="true"></span></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 7. 시간 비교 카드 -->
+        <section class="d-time">
+          <div class="d-head">
+            <p class="d-eyebrow"><span class="blank">작은 제목</span></p>
+            <h2 class="d-title"><span class="blank">비교 제목 첫째 줄</span><br><span class="blank">둘째 줄</span></h2>
+          </div>
+          <div class="d-time-cards">
+            <div class="d-time-card is-light">
+              <div class="d-time-person" style="--x:44;--y:25;--s:207"><div class="ph">그림</div></div>
+              <div class="d-time-body">
+                <p class="d-time-title"><span class="blank">기존 방식</span></p>
+                <i class="d-divider"></i>
+                <dl class="d-time-rows">
+                  <div><dt><span class="blank">작업 1</span></dt><dd><span class="blank">시간</span></dd></div>
+                  <div><dt><span class="blank">작업 2</span></dt><dd><span class="blank">시간</span></dd></div>
+                  <div><dt><span class="blank">작업 3</span></dt><dd><span class="blank">시간</span></dd></div>
+                  <div><dt><span class="blank">작업 4</span></dt><dd><span class="blank">시간</span></dd></div>
+                </dl>
+                <i class="d-divider"></i>
+                <p class="d-time-total">약 <strong><span class="blank">00</span></strong></p>
+              </div>
+            </div>
+            <div class="d-time-card is-light" data-ours>
+              <div class="d-time-person" style="--x:41;--y:9;--s:219"><div class="ph">그림</div></div>
+              <div class="d-time-body">
+                <p class="d-time-title"><span class="blank">상품 이름</span></p>
+                <i class="d-divider"></i>
+                <dl class="d-time-rows">
+                  <div><dt><span class="blank">작업 1</span></dt><dd><span class="blank">시간</span></dd></div>
+                  <div><dt><span class="blank">작업 2</span></dt><dd><span class="blank">시간</span></dd></div>
+                  <div><dt><span class="blank">작업 3</span></dt><dd><span class="blank">시간</span></dd></div>
+                  <div><dt><span class="blank">작업 4</span></dt><dd><span class="blank">시간</span></dd></div>
+                </dl>
+                <i class="d-divider"></i>
+                <p class="d-time-total">약 <strong><span class="blank">00</span></strong></p>
+              </div>
+            </div>
+          </div>
+          <svg class="d-arrow" viewBox="0 0 214 40" aria-hidden="true"><path d="M2 2L107 38L212 2"/></svg>
+          <p class="d-display">
+            <span class="d-sky" data-large><span class="blank">강조 한 줄</span></span>
+            <span><span class="blank">마무리 한 줄</span></span>
+          </p>
+        </section>
+
+        <!-- 8. 강의 소개 고민 말풍선 -->
+        <section class="d-lesson-worry">
+          <div class="d-head" data-align="start">
+            <p class="d-eyebrow"><span class="blank">작은 제목</span></p>
+            <h2 class="d-title"><span class="blank">강의 제목 첫째 줄</span><br><span class="blank">둘째 줄</span></h2>
+          </div>
+          <ul class="d-bubbles">
+            <li class="d-bubble-row" data-side="left"><span class="d-tail" aria-hidden="true"></span><span class="d-bubble"><span class="blank">고민 1</span></span></li>
+            <li class="d-bubble-row" data-side="right"><span class="d-bubble"><span class="blank">고민 2</span></span><span class="d-tail" aria-hidden="true"></span></li>
+            <li class="d-bubble-row" data-side="left"><span class="d-tail" aria-hidden="true"></span><span class="d-bubble"><span class="blank">고민 3</span></span></li>
+            <li class="d-bubble-row" data-side="right"><span class="d-bubble"><span class="blank">고민 4</span></span><span class="d-tail" aria-hidden="true"></span></li>
+          </ul>
+        </section>
+
+        <!-- 9. 그림 + 강조 (강의) -->
+        <section class="d-spot" style="--top:11">
+          <span class="d-spot-glow" aria-hidden="true"></span>
+          <div class="d-spot-image" style="--iw:432;--ih:432"><div class="ph ph--dark">그림 자리</div></div>
+          <div class="d-spot-text">
+            <p class="d-eyebrow-soft"><span class="blank">작은 제목</span></p>
+            <h2 class="d-title-tight"><span class="blank">강조 제목 첫째 줄</span><br><span class="blank">둘째 줄</span></h2>
+            <span class="d-sky"><span class="blank">강조 한 줄</span></span>
+          </div>
+        </section>
+
+        <!-- 10. 채팅으로 수정 + 기능 3개 -->
+        <section class="d-chat">
+          <div class="d-head" data-align="start">
+            <p class="d-eyebrow"><span class="blank">작은 제목</span></p>
+            <h2 class="d-title"><span class="blank">기능 제목 첫째 줄</span><br><span class="blank">둘째 줄</span></h2>
+          </div>
+          <div class="d-chat-bubbles">
+            <p class="d-chat-bubble"><span class="blank">요청 예시 1</span><span class="d-chat-tail" aria-hidden="true"></span></p>
+            <p class="d-chat-bubble"><span class="blank">요청 예시 2</span><span class="d-chat-tail" aria-hidden="true"></span></p>
+          </div>
+          <div class="d-chat-input"><div class="ph">입력창 화면 자리</div></div>
+          <ul class="d-features">
+            <li class="d-feature"><span class="d-ico" aria-hidden="true"></span><span class="d-feature-text"><strong><span class="blank">기능 1</span></strong><span><span class="blank">기능 1 설명</span></span></span></li>
+            <li class="d-feature"><span class="d-ico" aria-hidden="true"></span><span class="d-feature-text"><strong><span class="blank">기능 2</span></strong><span><span class="blank">기능 2 설명</span></span></span></li>
+            <li class="d-feature"><span class="d-ico" aria-hidden="true"></span><span class="d-feature-text"><strong><span class="blank">기능 3</span></strong><span><span class="blank">기능 3 설명</span></span></span></li>
+          </ul>
+        </section>
+
+        <!-- 11. 그림 + 강조 (추천) -->
+        <section class="d-spot d-spot--small" style="--top:-61">
+          <span class="d-spot-glow" aria-hidden="true"></span>
+          <div class="d-spot-image" style="--iw:296;--ih:325"><div class="ph ph--dark">그림 자리</div></div>
+          <div class="d-spot-text">
+            <p class="d-eyebrow-soft"><span class="blank">작은 제목</span></p>
+            <h2 class="d-title-tight"><span class="blank">강조 제목 첫째 줄</span><br><span class="blank">둘째 줄</span></h2>
+            <span class="d-sky"><span class="blank">강조 한 줄</span></span>
+          </div>
+        </section>
+
+        <!-- 12. 가격 비교 -->
+        <section class="d-compare">
+          <div class="d-compare-in">
+            <h2 class="d-compare-title">
+              <span><span class="blank">가격 제목 첫째 줄</span><br><span class="blank">둘째 줄</span></span>
+              <span class="d-accent"><span class="blank">강조 첫째 줄</span><br><span class="blank">둘째 줄</span></span>
+            </h2>
+            <div class="d-compare-card">
+              <p class="d-was"><span class="d-was-label"><span class="blank">비교 대상 1</span></span><del class="d-was-price"><span class="blank">000만 원</span></del></p>
+              <p class="d-was"><span class="d-was-label"><span class="blank">비교 대상 2</span></span><del class="d-was-price"><span class="blank">00만 원</span></del></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13. 오직 여기서만 (하늘색 판) -->
+        <section class="d-only is-light">
+          <h2 class="d-only-title"><span class="d-only-big"><span class="blank">강조!</span></span><span><span class="blank">블랭크에서만</span></span></h2>
+          <p class="d-only-name"><span class="blank">상품 구성</span></p>
+          <div class="d-only-card">
+            <p class="d-price-group">
+              <del class="d-only-was"><span class="blank">00만 원</span></del>
+              <span class="d-only-now"><span class="blank">00만 원!</span></span>
+            </p>
+          </div>
+          <p class="d-only-tag"><span class="d-only-tag-text"><span class="blank">00</span><small>%</small></span></p>
+        </section>
+
+        <!-- 14. 전부 들어 있습니다 -->
+        <section class="d-price">
+          <span class="d-price-glow" aria-hidden="true"></span>
+          <div class="d-price-in">
+            <h2 class="d-title"><span class="blank">000,000원에</span><br><span class="blank">전부 들어 있습니다</span></h2>
+            <ul class="d-includes">
+              <li class="d-include"><span class="d-ico" aria-hidden="true"></span><span class="blank">구성 1</span></li>
+              <li class="d-include"><span class="d-ico" aria-hidden="true"></span><span class="blank">구성 2</span></li>
+              <li class="d-include"><span class="d-ico" aria-hidden="true"></span><span class="blank">구성 3</span></li>
+              <li class="d-include"><span class="d-ico" aria-hidden="true"></span><span class="blank">구성 4</span></li>
+              <li class="d-include"><span class="d-ico" aria-hidden="true"></span><span class="blank">구성 5</span></li>
+              <li class="d-include"><span class="d-ico" aria-hidden="true"></span><span class="blank">구성 6</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 15. 환불 보장 -->
+        <section class="d-refund" style="--top:107;--bottom:98">
+          <span class="d-badge" aria-hidden="true"><span class="d-badge-text"><span>100%</span><span>환불보장</span></span></span>
+          <h2 class="d-refund-title"><span class="blank">환불 제목 첫째 줄</span><br><span class="blank">둘째 줄</span> <span class="d-grad"><span class="blank">강조</span></span><br><span class="blank">셋째 줄</span></h2>
+          <div class="d-refund-image"><div class="ph ph--dark">환불 보장 그림 자리</div></div>
+          <p class="d-refund-note"><span class="blank">환불 조건 안내 첫째 줄</span><br><span class="blank">둘째 줄</span><br><span class="blank">셋째 줄</span></p>
+        </section>
+
+        <!-- 16. 먼저 시작한 분들의 기록 (실제 기록만 넣을 것) -->
+        <section class="d-stories">
+          <div class="d-head">
+            <p class="d-eyebrow"><span class="blank">작은 제목</span></p>
+            <h2 class="d-title"><span class="blank">기록 제목</span></h2>
+          </div>
+          <div class="d-proof">
+            <div class="d-cheer-person"><div class="ph ph--dark">인물 그림</div></div>
+            <div class="d-proof-card is-light"><div class="ph">실제 성과 화면 자리</div></div>
+            <p class="d-proof-label is-light"><span class="blank">실제 성과 한 줄</span></p>
+          </div>
+          <div class="d-story-cards is-light">
+            <figure class="d-story-big">
+              <span class="d-story-shot"><span class="ph">실제 성과 캡처 1</span></span>
+              <figcaption class="d-story-caption"><span class="blank">캡처 설명</span></figcaption>
+              <span class="d-story-shot d-story-shot--2"><span class="ph">실제 성과 캡처 2</span></span>
+            </figure>
+            <figure class="d-story-small">
+              <div class="d-story-row">
+                <span class="d-story-thumb"><span class="ph">캡처</span></span>
+                <span class="d-story-thumb"><span class="ph">캡처</span></span>
+                <span class="d-story-thumb"><span class="ph">캡처</span></span>
+              </div>
+              <figcaption class="d-story-note"><span class="blank">* 수치 관련 안내 문구</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 17. 마지막 구매 버튼 -->
+        <section class="d-cta is-light">
+          <span class="d-cta-poly" aria-hidden="true"></span>
+          <div class="d-cta-body">
+            <h2 class="d-display"><span><span class="blank">마무리 제목 첫째 줄</span></span><span><span class="blank">둘째 줄</span></span></h2>
+            <a class="d-cta-btn" href="#purchase"><span><span class="blank">000,000원</span> 구매하기</span><svg><use href="#icArrow"/></svg></a>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 폰·태블릿에서는 자주 묻는 질문이 여기로 옮겨짐 -->
+      <div class="pd-faq-slot" id="pdFaqSlot"></div>
+
+      <section class="pd-related" aria-labelledby="pdRelatedTitle">
+        <div class="pd-related-head">
+          <h2 class="pd-h2" id="pdRelatedTitle">함께 보면 좋은 프로그램</h2>
+          <a class="pd-more" href="list.html?cat=lecture">모두보기<svg><use href="#icNext"/></svg></a>
+        </div>
+        <ul class="pd-related-grid">
+          <li><a class="pd-rcard" href="detail.html">
+            <div class="pd-rcard-img"><div class="ph">대표 그림</div></div>
+            <div class="pd-rcard-text">
+              <h3><span class="blank">상품 이름 1</span></h3>
+              <p class="pd-rcard-tags"><span class="blank">분류</span><i></i><span class="blank">세부 분류</span></p>
+            </div>
+            <div class="pd-price pd-price--list">
+              <span class="pd-compare"><span class="blank">000,000원</span></span>
+              <span class="pd-discount"><span class="blank">00%</span></span>
+              <span class="pd-amount"><span class="blank">000,000원</span></span>
+            </div>
+          </a></li>
+          <li><a class="pd-rcard" href="detail.html">
+            <div class="pd-rcard-img"><div class="ph">대표 그림</div></div>
+            <div class="pd-rcard-text">
+              <h3><span class="blank">상품 이름 2</span></h3>
+              <p class="pd-rcard-tags"><span class="blank">분류</span><i></i><span class="blank">세부 분류</span></p>
+            </div>
+            <div class="pd-price pd-price--list">
+              <span class="pd-compare"><span class="blank">000,000원</span></span>
+              <span class="pd-discount"><span class="blank">00%</span></span>
+              <span class="pd-amount"><span class="blank">000,000원</span></span>
+            </div>
+          </a></li>
+          <li><a class="pd-rcard" href="detail.html">
+            <div class="pd-rcard-img"><div class="ph">대표 그림</div></div>
+            <div class="pd-rcard-text">
+              <h3><span class="blank">상품 이름 3</span></h3>
+              <p class="pd-rcard-tags"><span class="blank">분류</span><i></i><span class="blank">세부 분류</span></p>
+            </div>
+            <div class="pd-price pd-price--list">
+              <span class="pd-compare"><span class="blank">000,000원</span></span>
+              <span class="pd-discount"><span class="blank">00%</span></span>
+              <span class="pd-amount"><span class="blank">000,000원</span></span>
+            </div>
+          </a></li>
+        </ul>
+      </section>
+    </div>
+
+  </div>
+
+  <!-- ===== 분류별로 둘러보기 : 페이지 끝에서 멈추지 않고 다른 목록으로 이어짐 (목록 · 상세 페이지 공통) ===== -->
+  <section class="wrap browse" aria-labelledby="browseTitle">
+    <h2 class="browse-h" id="browseTitle">분류별로 둘러보기</h2>
+    <ul class="browse-list">
+      <li data-cat="live"><a href="list.html?cat=live"><strong>프로그램 베스트</strong><span class="browse-go">모두보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><svg class="browse-ico browse-ico--live" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="6" fill="#e5394a"/><text x="24" y="28.6" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" fill="#fff">LIVE</text><circle cx="24" cy="7.5" r="4.5" fill="#e5394a"/><path d="M22.6 5.4v4.2l3.4-2.1z" fill="#fff"/></svg></a></li>
+      <li data-cat="lecture"><a href="list.html?cat=lecture"><strong>강의</strong><span class="browse-go">모두보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><svg class="browse-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="26" rx="4"/><path d="M20.5 17.5v9l8-4.5z"/><path d="M16 41h16"/></svg></a></li>
+      <li data-cat="ebook"><a href="list.html?cat=ebook"><strong>전자책</strong><span class="browse-go">모두보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><svg class="browse-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13c-4-3-10-3.5-15-2v25c5-1.5 11-1 15 2 4-3 10-3.5 15-2V11c-5-1.5-11-1-15 2z"/><path d="M24 13v25"/></svg></a></li>
+      <li data-cat="free"><a href="list.html?cat=free"><strong>무료 자료</strong><span class="browse-go">모두보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><svg class="browse-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="17" width="34" height="9" rx="2"/><path d="M10 26v14h28V26M24 17v23"/><path d="M24 17c-3-6-11-7-11-2.5S20 17 24 17zM24 17c3-6 11-7 11-2.5S28 17 24 17z"/></svg></a></li>
+    </ul>
+  </section>
+</main>
+
+<!-- 폰·태블릿 : 화면 아래 고정 구매 줄 -->
+<div class="pd-bar" id="pdBar">
+  <div class="pd-price pd-price--bar">
+    <span class="pd-compare"><span class="blank">000,000원</span></span>
+    <span class="pd-discount"><span class="blank">00%</span></span>
+    <span class="pd-amount"><span class="blank">000,000원</span></span>
+  </div>
+  <a class="pd-btn pd-btn--buy" href="#">구매하기</a>
+</div>
+
+<!-- 맨 위로 -->
+<button type="button" class="pd-top" id="pdTop" aria-label="맨 위로"><svg><use href="#icUp"/></svg></button>
+
+<!-- ===== 푸터 (시안 1과 같음) ===== -->
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div>
+      <nav class="ft-links" aria-label="안내">
+        <a href="#">공지사항</a>
+        <a href="#">이용약관</a>
+        <a href="#">환불정책</a>
+        <a href="#"><b>개인정보처리방침</b></a>
+        <a href="#">자주 묻는 질문</a>
+      </nav>
+      <address class="ft-info">
+        주식회사 어베러라이프 <i></i> 대표이사 정준호 <i></i> 개인정보책임관리자 정준호<br>
+        사업자번호 262-86-02901 <i></i> 통신판매신고번호 제 2025-서울서초-3824호<br>
+        서울특별시 서초구 사평대로53길 94, 어베러빌딩 2층 <i></i> 대표전화 <a href="tel:01026419218">010-2641-9218</a> <i></i> 이메일 <span class="blank">OO@OO.com</span>
+      </address>
+      <p class="ft-copy">© 2026 BLANK. All rights reserved.</p>
+    </div>
+    <a class="ft-logo" href="index.html" aria-label="블랭크 홈">
+      <img class="mark" src="assets/logo-blank-mark.svg" alt="">
+      <span class="word">블랭크</span>
+    </a>
+  </div>
+</footer>
+
+<!-- 카카오톡 상담 (오픈채팅) -->
+<a class="fab" href="https://open.kakao.com/o/gZ85spTi" target="_blank" rel="noopener" aria-label="카카오톡으로 문의하기">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h24a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-7 6v-6H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#14254a"/><circle cx="13" cy="20" r="2" fill="#fff"/><circle cx="20" cy="20" r="2" fill="#fff"/><circle cx="27" cy="20" r="2" fill="#fff"/><path d="M38 18h2a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-1v5l-6-5H24a4 4 0 0 1-4-4v-2" fill="#c9d3e6"/></svg>
+</a>
+
+<!-- 시안 안내 (완성 후 삭제) -->
+<aside class="draft-note" id="draftNote">
+  <p><b>상세페이지 시안</b> · 빗금 칸 = 사진 · 영상 자리 · <span class="blank">노란 칸</span> = 채울 내용</p>
+  <div>
+    <button type="button" id="draftToggle">노란 칸 표시 끄기</button>
+    <button type="button" id="draftClose" aria-label="시안 안내 닫기">×</button>
+  </div>
+</aside>
+
+<script src="js/detail.js?v=202612121800"></script>
+</body>
+</html>
