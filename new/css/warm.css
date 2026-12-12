@@ -1,0 +1,325 @@
+/* =========================================================
+   블랭크 — 색 테마 (2026-12-12 정식 디자인으로 확정, 다섯 페이지 모두 맨 마지막에 붙음)
+   index · list · detail · cases · case 가 home.css · 각 페이지 css 다음에 이 파일을 불러옴 (body class "warm")
+   구조 · 배치는 home.css 와 각 페이지 css, 색 · 글자 크기 · 둥글기는 이 파일이 덮어씀
+   방향 : 남색 · 검정 → 따뜻한 먹색 + 포인트 색(체리 빨강) + 크림 · 살구색 (중성적, 유입 채널 '부업하는 누나'의 살구색과 이어짐)
+          시니어가 읽기 편하게 글자 한 단계 크게 · 옅은 회색 글씨 진하게 · 버튼 크게
+   색을 바꾸려면 맨 위 :root 값만 고치면 됨
+   ========================================================= */
+:root {
+  --ink: #2b2420;
+  --navy: #2f2723;      /* 제목 · 메뉴 · 로고 글자 · 배너 대괄호 (남색 대신 따뜻한 먹색) */
+  /* 포인트 색 : 이 다섯 줄만 바꾸면 버튼 · 강조 단어 · 모두보기 · 체크 · 배경 곡선이 다 같이 바뀜
+     (2026-12-12 코랄 → '클로드(AI) 색 같다'는 피드백으로 바꿈. 1안 초록 · 2안 체리 빨강 · 3안 와인 · 4안 보라를 비교해 보고 2안 체리 빨강으로 확정(픽스).
+      코랄 · 테라코타 · 민트 초록 · 보라는 AI 서비스 색이라 피함. 1안 숲 초록 = #237a57 / #1b6346 / #1d6b4b / 35, 122, 87 / #d6ecdf
+      2안 체리 빨강 = #d93448 / #bd2539 / #c02b3e / 217, 52, 72 / #fadadf
+      3안 와인 = #8c2f4a / #74233b / #8c2f4a / 140, 47, 74 / #f1d9e0
+      4안 보라 = #6b3a90 / #57297a / #6b3a90 / 107, 58, 144 / #e9def3) */
+  --acc: #d93448;        /* 버튼 바탕 · 큰 강조 단어 */
+  --acc-dark: #bd2539;   /* 버튼에 마우스 올렸을 때 */
+  --acc-text: #c02b3e;   /* 작은 강조 글씨 (모두보기 · 강사명) */
+  --acc-rgb: 217, 52, 72;/* 그림자 · 옅은 바탕용 (--acc 와 같은 색의 숫자) */
+  --acc-tint: #fadadf;   /* 아주 옅은 바탕 (프로그램 아이콘 윗면) */
+  --link: var(--acc-text);
+  --brand: var(--acc);
+  --point: var(--acc);
+  --point-dark: var(--acc-dark);
+  --text: #2b2420;
+  --line: #efe6df;
+  --cream: #fff8f3;     /* 옅은 크림 바탕 */
+  --peach: #ffe8dc;     /* 옅은 살구 */
+  --peach-2: #fcbc9e;   /* 채널 배너 살구색 */
+  --sub: #6b5f58;       /* 보조 글자 (옅은 회색 대신, 시니어도 잘 보이게) */
+}
+.warm .hero { --hero-accent: var(--acc); --hero-check: var(--acc); }
+
+/* ---------- 머리글 ---------- */
+.warm .gh-search svg { color: var(--navy); }
+.warm .gh-search input { background: #f8f4f1; border-color: #ebe2dc; font-size: 16px; }
+.warm .gh-nav > a, .warm .dd-btn { font-size: 17px; }
+.warm .gh-util { font-size: 16px; }
+.warm .gh-bar { background: #cbbfb7; }
+.warm .dd-menu a { font-size: 16px; }
+.warm .dd-menu a:hover { background: var(--cream); }
+
+/* ---------- 첫 화면 : 크림색 띠 ---------- */
+.warm .hero {
+  background:
+    radial-gradient(38% 60% at 88% 8%, rgba(252, 188, 158, .32), transparent 70%),
+    radial-gradient(30% 50% at 6% 96%, rgba(255, 214, 190, .35), transparent 70%),
+    linear-gradient(180deg, var(--cream) 0%, #fffaf6 100%);
+}
+.warm .hero-checks li { font-size: 18px; line-height: 26px; color: #4a3f39; }
+.warm .hero-checks i { width: 22px; height: 22px; border-radius: 50%; background: rgba(var(--acc-rgb), .13); }
+.warm .hero-btn { height: 56px; padding: 0 32px; border-radius: 28px; background: var(--point); font-size: 18px; font-weight: 700; box-shadow: 0 8px 18px rgba(var(--acc-rgb), .25); }
+.warm .hero-btn:hover { background: var(--point-dark); }
+.warm .hero-ctrl { color: #7a6d66; }
+.warm .hero-ctrl button:hover { background: var(--peach); }
+.warm .hc-count { font-size: 14px; }
+
+/* 배너 1 : 살구색 바탕 + 안내 캐릭터 (채널 배너와 같은 느낌) */
+.slide--nuna { background: linear-gradient(100deg, #fff5ee 0%, #ffe6d8 40%, #fdcdb4 72%, #fcbc9e 100%); }
+.nuna-img {
+  position: absolute; z-index: 1; right: -4cqw; bottom: 0; height: 100%; width: auto; pointer-events: none;
+  /* 잘라 붙인 티가 안 나게 왼쪽 · 위 가장자리를 배경 속으로 녹임 */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%), linear-gradient(180deg, transparent 0, #000 10%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(90deg, transparent 0, #000 16%), linear-gradient(180deg, transparent 0, #000 10%);
+          mask-composite: intersect;
+}
+.slide--nuna .slide-copy { left: 6cqw; max-width: 44cqw; }
+.slide--nuna h2 { font-size: max(18px, 4.6cqw); font-weight: 700; line-height: 1.36; color: #3a2a22; }
+.slide--nuna h2 em { font-style: normal; color: var(--acc); }
+.slide--nuna p {
+  display: inline-block; margin-top: 3cqw; padding: 1.1cqw 2.6cqw; border-radius: 99px;
+  background: rgba(255, 255, 255, .92); box-shadow: 0 1cqw 3cqw rgba(160, 80, 40, .12);
+  font-size: max(12px, 2.5cqw); font-weight: 700; color: #6b3a26;
+}
+
+/* 배너가 좁을 때(폰) : 글자가 상대적으로 커지니 캐릭터를 오른쪽으로 더 밀고, 흰 말풍선은 한 줄로 */
+@container (max-width: 440px) {
+  .slide--nuna .nuna-img { right: -14cqw; height: 92%; }
+  .slide--nuna p { white-space: nowrap; padding: 3px 9px; font-size: 11px; }
+}
+
+/* 배너 2 · 강의 썸네일 : 파란 '180억' → 살구색 */
+.warm .slide--ceo .slide-eyebrow b, .warm .tb--ceo .tb-eyebrow b { color: #ffb48f; }
+
+/* ---------- 바로가기 아이콘 ---------- */
+.warm .quick a { font-size: 16px; line-height: 22px; color: #3a302b; }
+.warm .quick .ico { background: #fff1e8; }
+.warm .quick .ico svg { color: #8a5a44; }
+.warm .quick .ico--blue svg { color: var(--point); }
+.warm .quick .ico--blue svg path:first-child { fill: var(--acc-tint); }
+.warm .quick a:hover .ico { background: var(--peach); }
+
+/* ---------- 섹션 · 카드 ---------- */
+.warm .sec-head h2 { font-size: 28px; }
+.warm .sec-ctrl { font-size: 17px; }
+.warm .sec-ctrl button:hover:not(:disabled) { background: #fff1e8; }
+.warm .card-thumb { border-radius: 14px; background: #faf5f1; }
+.warm .card-like { color: #f3b69c; }
+.warm .card-by { font-size: 14px; }
+.warm .card-title { font-size: 20px; line-height: 28px; color: var(--ink); }
+.warm .card-stat { font-size: 15px; line-height: 20px; color: var(--sub); }
+.warm .card-stat i { background: #d9cdc5; }
+.warm .card-price { font-size: 19px; }
+.warm .card-price.free { color: var(--ink); font-weight: 700; }
+.warm .card-price small { font-size: 14px; color: var(--sub); }
+.warm .card-off { color: #e03b3b; } /* 할인율은 쇼핑에서 익숙한 빨강 */
+.warm .card-was { font-size: 14px; color: #9a8d85; }
+
+/* 빗금 칸(사진 자리)도 따뜻한 색으로 */
+.warm .ph { background: repeating-linear-gradient(-45deg, #f8f1ec 0 12px, #f3eae3 12px 24px); color: #85776f; }
+.warm .ph small { color: #a3958c; }
+.warm .ph--dark { background: repeating-linear-gradient(-45deg, #f6e7dd 0 12px, #f0ddd1 12px 24px); color: #8a6f62; }
+.warm .ph--dark small { color: #a88d80; }
+
+/* ---------- 성공 사례관 : 어두운 남색 띠 → 옅은 살구색 띠 ---------- */
+.warm .cases { color: var(--text); }
+.warm .cases-bg {
+  background:
+    radial-gradient(45% 80% at 6% 115%, rgba(252, 188, 158, .75) 0%, transparent 70%),
+    radial-gradient(45% 70% at 96% -15%, rgba(255, 205, 178, .7) 0%, transparent 65%),
+    linear-gradient(170deg, #fff2ea 0%, #ffe7da 100%);
+}
+.warm .cases-bg .s1 { border-color: rgba(var(--acc-rgb), .22); box-shadow: none; }
+.warm .cases-bg .s2 { border-color: rgba(255, 255, 255, .9); }
+.warm .cases-bg .s3 { border-color: rgba(var(--acc-rgb), .1); }
+.warm .cases-head h2 { color: var(--navy); font-size: 28px; }
+.warm .cases-head .sec-sub { color: #5a4d46; font-size: 16px; }
+.warm .cases-all { color: var(--link); }
+.warm .cases .cases-top .blank { background: var(--blank-bg); color: #6b5200; box-shadow: inset 0 -2px 0 var(--blank-line); }
+.warm .vcard, .warm .case-thumb { border-radius: 14px; background: #f6e7dd; }
+.warm .case-thumb::after { background: linear-gradient(180deg, transparent 55%, rgba(60, 35, 25, .28) 100%); }
+.warm .case-meta { font-size: 14px; color: var(--sub); }
+.warm .case-desc { font-size: 17px; line-height: 24px; color: var(--ink); }
+.warm .btn-pill { height: 58px; border-radius: 29px; background: var(--point); font-size: 18px; box-shadow: 0 8px 18px rgba(var(--acc-rgb), .22); }
+.warm .btn-pill:hover { background: var(--point-dark); }
+
+/* ---------- 신청 현황 · 분류 탭 ---------- */
+.warm .tk { background: var(--cream); border: 1px solid #f5e7de; }
+.warm .tk-name { font-size: 16px; }
+.warm .tk-item { font-size: 16px; }
+.warm .tk-time { font-size: 14px; color: var(--sub); }
+.warm .tabs a { font-size: 18px; border-radius: 14px; box-shadow: 0 2px 12px rgba(120, 70, 40, .08); }
+.warm .tabs a.on { box-shadow: 0 3px 8px rgba(120, 60, 30, .24); }
+.warm .tab-star { background: var(--acc); border-radius: 50%; }
+
+/* ---------- 처음이라면 : 검정 띠 → 살구색 띠 + 안내 캐릭터 얼굴 ---------- */
+.warm .first {
+  padding-left: 190px; border-radius: 20px; color: var(--navy);
+  background: linear-gradient(100deg, #ffefe6 0%, #ffe1d1 55%, #fdcbb2 100%);
+}
+.warm .first-guide {
+  position: absolute; z-index: 2; left: 64px; top: 50%; width: 104px; height: 104px; margin-top: -52px;
+  border-radius: 50%; object-fit: cover; transform: scale(1); border: 4px solid #fff;
+  box-shadow: 0 8px 20px rgba(160, 80, 40, .18);
+}
+.warm .first-more { color: var(--link); font-size: 18px; }
+.warm .first-streak .a { border-color: rgba(var(--acc-rgb), .35); box-shadow: none; }
+.warm .first-streak .b { border-color: rgba(255, 255, 255, .95); box-shadow: none; }
+.warm .first-streak .c { border-color: rgba(var(--acc-rgb), .18); box-shadow: none; }
+.warm .first-streak .d { border-color: rgba(255, 255, 255, .7); }
+
+/* ---------- 카톡 버튼 · 바닥글 ---------- */
+.warm .fab svg path:first-child { fill: var(--navy); }
+.warm .fab svg path:last-child { fill: #f8cdb8; }
+.warm .ft { background: #fdfaf7; }
+.warm .ft-links { color: #5a4d46; font-size: 16px; }
+.warm .ft-info { color: #7a6d66; }
+.warm .ft-copy { color: #9a8d85; }
+
+/* =========================================================
+   분류별로 둘러보기 (목록 · 상세 · 게시판 · 사례 글 맨 아래) : 어두운 남색 칸 → 옅은 살구색 칸
+   ========================================================= */
+.warm .browse-h { font-size: 24px; }
+.warm .browse-list a {
+  color: var(--navy); border: 1px solid #f5e1d5;
+  background: radial-gradient(120% 160% at 100% 120%, rgba(252, 188, 158, .55), transparent 60%), linear-gradient(135deg, #fff6f0 0%, #ffe9de 100%);
+}
+.warm .browse-list a:hover { box-shadow: 0 14px 26px rgba(150, 80, 50, .14); }
+.warm .browse-list strong { font-size: 19px; }
+.warm .browse-go { color: var(--acc-text); font-size: 15px; }
+.warm .browse-ico { color: rgba(47, 39, 35, .32); }
+
+/* =========================================================
+   상품 목록 (list.html)
+   ========================================================= */
+.warm.lp-page { --lp-accent: var(--acc-text); --lp-orange: var(--acc-text); }
+.warm .lp-head {
+  background:
+    radial-gradient(45% 120% at 92% -20%, rgba(252, 188, 158, .75), transparent 65%),
+    radial-gradient(40% 110% at 4% 120%, rgba(255, 214, 190, .8), transparent 70%),
+    linear-gradient(170deg, #fff4ed 0%, #ffe7da 100%);
+}
+.warm .lp-head::before { opacity: .08; }
+.warm .lp-desc { font-weight: 600; }
+.warm .lp-title { color: var(--navy); }
+.warm .lp-head .blank { background: var(--blank-bg); color: #6b5200; box-shadow: inset 0 -2px 0 var(--blank-line); }
+.warm .lp-sort button { color: #a89b93; }
+.warm .lp-sort button:hover { color: #7a6d66; }
+.warm .lp-sort li + li::before { background: #d9cdc5; }
+.warm .lp-by { font-size: 14px; line-height: 18px; }
+.warm .lp-name { font-size: 19px; line-height: 27px; color: var(--ink); }
+.warm .lp-price { font-size: 19px; line-height: 24px; color: var(--ink); }
+.warm .lp-price.free { color: var(--ink); font-weight: 700; }
+.warm .lp-stat { font-size: 15px; line-height: 19px; color: var(--sub); }
+.warm .lp-stat i { background: #d9cdc5; }
+.warm .lp-pager button { color: var(--ink); }
+.warm .lp-pager button:hover:not(:disabled):not([aria-current]) { background: var(--cream); }
+.warm .lp-pager button[aria-current="page"] { background: var(--acc); color: #fff; }
+.warm .lp-empty { color: var(--sub); }
+
+/* =========================================================
+   상품 상세 (detail.html) — 구매 상자 · 버튼 · 표 (아래 검정 바탕 긴 소개는 상품마다 따로 만드는 내용이라 그대로)
+   ========================================================= */
+.warm.pd-page {
+  --pd-ink: #2b2420; --pd-ink2: rgba(50, 40, 34, .88); --pd-ink3: rgba(60, 48, 42, .68); --pd-ink4: rgba(60, 48, 42, .36);
+  --pd-line: #efe6df; --pd-line2: rgba(120, 95, 80, .16); --pd-bg2: #faf5f1;
+  --pd-sale: #e03b3b;   /* 할인율 · 쿠폰 · 포함 내용 체크 */
+}
+.warm .pd-back:hover { background: var(--cream); }
+.warm .pd-card { border-radius: 20px; }
+.warm .pd-title { font-size: 24px; line-height: 32px; }
+.warm .pd-includes li { font-size: 16px; line-height: 24px; }
+.warm .pd-includes li svg { color: var(--acc); }
+.warm .pd-tabs button { font-size: 16px; }
+.warm .pd-tabs button[aria-selected="true"] { color: var(--ink); }
+.warm .pd-tabs button[aria-selected="true"]::after { background: var(--acc); }
+.warm .pd-table th, .warm .pd-table td { font-size: 15px; }
+.warm .pd-btn { min-height: 54px; border-radius: 14px; font-size: 17px; }
+.warm .pd-btn--buy { background: var(--acc); box-shadow: 0 8px 18px rgba(var(--acc-rgb), .22); }
+.warm .pd-btn--buy:hover { background: var(--acc-dark); }
+.warm .pd-btn--ask:hover { background: var(--cream); }
+.warm .pd-guide { font-size: 14px; line-height: 20px; }
+.warm .pd-review-text { font-size: 16px; line-height: 24px; }
+.warm .pd-h2 { font-size: 20px; }
+/* 검정 바탕 긴 소개 안 사진 자리는 원래 어두운 빗금 그대로 */
+.warm .pd-doc .ph--dark { background: repeating-linear-gradient(-45deg, #1b1f27 0 12px, #15181f 12px 24px); color: #8590a6; }
+.warm .pd-doc .ph--dark small { color: #6f80a6; }
+
+/* =========================================================
+   성공 사례 게시판 · 사례 글 (cases.html · case.html)
+   ========================================================= */
+.warm .cs { --cs-line: #ece3dc; --cs-line2: #f3ebe5; --cs-sub: var(--sub); --cs-mute: #8a7d75; --cs-notice: #fff6ec; }
+.warm .cs-banner {
+  color: var(--navy);
+  background:
+    radial-gradient(55% 140% at 100% 0%, rgba(252, 188, 158, .8), transparent 62%),
+    radial-gradient(45% 120% at 0% 120%, rgba(255, 214, 190, .85), transparent 65%),
+    linear-gradient(120deg, #fff4ed 0%, #ffe6d8 100%);
+}
+.warm .cs-banner-sub { color: #5a4d46; }
+.warm .cs-banner .blank { background: var(--blank-bg); color: #6b5200; box-shadow: inset 0 -2px 0 var(--blank-line); }
+.warm .cs-banner-mark path { stroke: var(--navy); }
+.warm .cs-banner-mark rect { fill: var(--acc); }
+.warm .cs-sub { font-size: 17px; }
+.warm .cs-send { height: 50px; padding: 0 24px; border-radius: 25px; font-size: 16px; box-shadow: 0 8px 18px rgba(var(--acc-rgb), .2); }
+.warm .cs-send:hover { background: var(--acc-dark); }
+.warm .cs-tabs button { height: 42px; padding: 0 18px; font-size: 16px; color: #4a3f39; }
+.warm .cs-tabs button:hover { border-color: #d9cdc5; }
+.warm .cs-tabs button[aria-pressed="true"] { color: #fff; }
+.warm .cs-count { font-size: 15px; }
+.warm .cs-row { font-size: 16px; min-height: 60px; }
+.warm .cs-row--head { background: #faf5f1; font-size: 15px; }
+.warm .cs-row--head > span { font-size: 15px; color: #5a4d46; }
+.warm .cs-row:not(.cs-row--head):hover { background: var(--cream); }
+.warm .c-title { color: var(--ink); }
+.warm .c-no, .warm .c-date { font-size: 15px; }
+.warm .cs-chip { background: var(--acc-tint); color: var(--acc-text); font-size: 14px; }
+.warm .cs-chip--notice { background: #fdecc8; color: #8a5a00; }
+.warm .cs-pager button { font-size: 16px; min-width: 40px; height: 40px; }
+.warm .cs-pager button:hover:not(:disabled):not([aria-current]) { background: var(--cream); }
+.warm .cs-search select, .warm .cs-search input { height: 48px; font-size: 16px; border-color: #d9cdc5; }
+.warm .cs-search button { height: 48px; font-size: 16px; }
+.warm .cs-search button:hover { background: var(--ink); }
+.warm .cs-back:hover, .warm .cs-list-btn:hover { background: var(--cream); }
+.warm .cs-post-body p { font-size: 18px; }
+.warm .cs-post-product:hover { border-color: #e6d8cf; box-shadow: 0 10px 24px rgba(150, 80, 50, .1); }
+.warm .cs-post-nav b { font-size: 16px; }
+.warm .cs-list-btn { height: 50px; font-size: 16px; border-color: #d9cdc5; }
+.warm .cs-post-actions .cs-send { height: 50px; }
+
+/* =========================================================
+   반응형 (home.css 의 크기에 맞춰 조금씩만)
+   ========================================================= */
+@media (max-width: 1023px) {
+  .warm .hero-checks li { font-size: 17px; }
+}
+@media (max-width: 860px) {
+  .warm .gh-nav > a, .warm .dd-btn { font-size: 16px; }
+}
+@media (max-width: 767px) {
+  .warm .hero-checks li { font-size: 16px; line-height: 24px; }
+  .warm .hero-btn { height: 52px; font-size: 17px; }
+  .warm .quick a { font-size: 14px; }
+  .warm .sec-head h2, .warm .cases-head h2 { font-size: 22px; }
+  .warm .sec-ctrl { font-size: 15px; }
+  .warm .card-title { font-size: 17px; line-height: 24px; }
+  .warm .card-stat { font-size: 13px; }
+  .warm .card-price { font-size: 17px; }
+  .warm .btn-pill { height: 52px; font-size: 16px; }
+  .warm .first { padding-left: 120px; border-radius: 16px; }
+  .warm .first-guide { left: 22px; width: 80px; height: 80px; margin-top: -40px; border-width: 3px; }
+
+  .warm .browse-h { font-size: 20px; }
+  .warm .browse-list strong { font-size: 16px; }
+  .warm .browse-go { font-size: 14px; }
+  /* 목록 : 폰에서 너무 작던 글씨 키움 */
+  .warm .lp-sort button { font-size: 14px; line-height: 14px; }
+  .warm .lp-by { font-size: 12px; line-height: 16px; }
+  .warm .lp-name { font-size: 15px; line-height: 21px; }
+  .warm .lp-price { font-size: 16px; line-height: 21px; }
+  .warm .lp-stat { font-size: 12px; line-height: 16px; }
+  /* 상세 */
+  .warm .pd-btn { min-height: 50px; font-size: 16px; }
+  /* 게시판 */
+  .warm .cs-sub { font-size: 15px; }
+  .warm .cs-send { height: 44px; font-size: 15px; }
+  .warm .cs-tabs button { height: 38px; font-size: 15px; }
+  .warm .cs-row { font-size: 16px; }
+  .warm .c-author, .warm .c-date { font-size: 14px; }
+  .warm .cs-search select, .warm .cs-search input, .warm .cs-search button { height: 44px; font-size: 15px; }
+  .warm .cs-post-body p { font-size: 17px; }
+}

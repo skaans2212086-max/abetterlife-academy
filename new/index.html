@@ -14,16 +14,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/home.css?v=202612122100">
+<link rel="stylesheet" href="css/home.css?v=202612130020">
+<!-- 색 테마 (2026-12-12 확정 : 따뜻한 먹색 + 체리 빨강 + 크림 · 살구색, 시니어용 큰 글씨) -->
+<link rel="stylesheet" href="css/warm.css?v=202612130210">
 </head>
-<body>
+<body class="warm">
 
 <!-- ===== 헤더 (스크롤하면 한 줄로 줄어듦) ===== -->
 <div class="gh-wrap">
   <header class="gh" id="gh">
     <div class="wrap gh-in">
       <a class="gh-logo" href="index.html" aria-label="블랭크 홈">
-        <img class="mark" src="assets/logo-blank-mark.svg" alt="">
+        <img class="mark" src="assets/logo-blank-mark-warm.svg" alt="">
         <span class="word">블랭크</span>
       </a>
 
@@ -90,32 +92,17 @@
         <div class="hero-view">
           <div class="hero-track">
 
-          <!-- 배너 1 : AI 활용법 (사용자가 준 배너에서 사람만 뺀 것 — 글자·색은 원본 그림 실측) -->
-          <div class="slide slide--ai" role="group" aria-label="1 / 3">
+          <!-- 배너 1 : AI 활용법 (따뜻한 버전 — 살구색 바탕 + 안내 캐릭터)
+               캐릭터 = 우리 채널('부업하는 누나') 캐릭터 (2026-12-12 사용자 확인 : 써도 됨).
+               그림 파일(assets/tmp-nuna-banner.jpg · tmp-nuna-avatar.jpg)은 채널 캡처에서 자른 것이라 조금 흐림 → 원본 그림을 받으면 같은 이름으로 바꿔 넣기 -->
+          <div class="slide slide--nuna" role="group" aria-label="1 / 3">
+            <img class="nuna-img" src="assets/tmp-nuna-banner.jpg" alt="" width="465" height="413">
             <div class="wrap">
               <a class="slide-link" href="detail.html" aria-label="AI 활용법 무료 강의 보러 가기"></a>
               <div class="slide-copy">
-                <h2>직원 100명 대표가<br>혼자만 몰래 쓰던<br>AI 활용법</h2>
+                <h2>직원 100명 대표가<br>혼자만 몰래 쓰던<br><em>AI 활용법</em></h2>
                 <p>무료 4개 강의로 만나보세요</p>
               </div>
-              <svg class="ai-mark" viewBox="960 -4 610 420" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="aiGradA" gradientUnits="userSpaceOnUse" x1="967" y1="0" x2="1421" y2="0">
-                    <stop offset="0" stop-color="#0b90a0"/><stop offset=".47" stop-color="#0a8e9e"/><stop offset=".88" stop-color="#0e8090"/><stop offset="1" stop-color="#117689"/>
-                  </linearGradient>
-                  <linearGradient id="aiGradI" gradientUnits="userSpaceOnUse" x1="1422" y1="0" x2="1563" y2="0">
-                    <stop offset="0" stop-color="#03818f"/><stop offset="1" stop-color="#13516a"/>
-                  </linearGradient>
-                </defs>
-                <g fill="url(#aiGradA)">
-                  <path fill-rule="evenodd" d="M966.4 286.9a227.2 227.2 0 1 0 454.4 0a227.2 227.2 0 1 0-454.4 0zM1107.1 282.9a86.3 86.3 0 1 0 172.6 0a86.3 86.3 0 1 0-172.6 0z"/>
-                  <path d="M1279.7 420V145a70.35 70.35 0 0 1 140.7 0V420z"/>
-                </g>
-                <g fill="url(#aiGradI)">
-                  <circle cx="1492.5" cy="147" r="70.3"/>
-                  <path d="M1432.3 420V280.2a65.4 65.4 0 0 1 130.8 0V420z"/>
-                </g>
-              </svg>
             </div>
           </div>
 
@@ -370,7 +357,7 @@
       <div class="cases-head">
         <h2>성공 사례관</h2>
         <p class="sec-sub"><span class="blank">사례관 소개 한 줄</span></p>
-        <a href="#" class="cases-all">전체보기</a>
+        <a href="cases.html" class="cases-all">전체보기</a>
       </div>
       <div class="rail rail--video">
         <article class="vcard" data-video="assets/ceo.mp4">
@@ -404,7 +391,7 @@
         </article>
       </div>
       <div class="cases-more">
-        <a href="#" class="btn-pill">분야별 성공 사례 보러가기 <span aria-hidden="true">+</span></a>
+        <a href="cases.html" class="btn-pill">분야별 성공 사례 보러가기 <span aria-hidden="true">+</span></a>
       </div>
     </div>
   </section>
@@ -533,6 +520,7 @@
   <div class="wrap">
     <a class="first" href="https://abetterlife01.com/" target="_blank" rel="noopener">
       <span class="first-streak" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></span>
+      <img class="first-guide" src="assets/tmp-nuna-avatar.jpg" alt="" width="324" height="324">
       <strong>블랭크가 처음이라면</strong>
       <span class="first-more">더 알아보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
@@ -559,7 +547,7 @@
       <p class="ft-copy">© 2026 BLANK. All rights reserved.</p>
     </div>
     <a class="ft-logo" href="index.html" aria-label="블랭크 홈">
-      <img class="mark" src="assets/logo-blank-mark.svg" alt="">
+      <img class="mark" src="assets/logo-blank-mark-warm.svg" alt="">
       <span class="word">블랭크</span>
     </a>
   </div>
@@ -572,7 +560,7 @@
 
 <!-- 시안 안내 (완성 후 삭제) -->
 <aside class="draft-note" id="draftNote">
-  <p><b>시안 1</b> · 빗금 칸 = 사진 · 영상 자리 · <span class="blank">노란 칸</span> = 채울 내용</p>
+  <p><b>시안</b> · 빗금 칸 = 사진 · 영상 자리 · <span class="blank">노란 칸</span> = 채울 내용</p>
   <div>
     <button type="button" id="draftToggle">노란 칸 표시 끄기</button>
     <button type="button" id="draftClose" aria-label="시안 안내 닫기">×</button>

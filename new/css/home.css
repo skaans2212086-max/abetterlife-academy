@@ -153,29 +153,27 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 
 /* 배너 칸 : 보이는 창(.hero-view)을 양옆으로 --peek 만큼 넓혀서 이전 · 다음 배너 가장자리를 보여줌 */
 .hero-media { position: relative; aspect-ratio: 295 / 184; min-width: 0; margin: 0 var(--peek); }
-/* 배너 양옆 대괄호 [ ] : 로고의 빈칸(블랭크)을 배너가 채우는 느낌. 옆 배너(흐린 가장자리)까지 감싸도록 --peek 바깥 끝에 둠
+/* 배너 양옆 대괄호 [ ] : 로고의 빈칸(블랭크)을 배너가 채우는 느낌. 옆 배너 가장자리까지 감싸도록 --peek 바깥 끝에 둠 (옆 배너가 잘린 곳은 대괄호 세로줄이 가려 줌)
    굵기 --br-w · 팔 길이 --br-arm · 위아래로 삐져나오는 길이 --br-out */
-.hero { --br-w: 7px; --br-arm: 26px; --br-out: 14px; }
+.hero { --br-w: 10px; --br-arm: 30px; --br-out: 16px; } /* 2026-12-12 굵기 7 → 10 */
 .hero-media::before, .hero-media::after {
   content: ""; position: absolute; z-index: 6; top: calc(-1 * var(--br-out)); bottom: calc(-1 * var(--br-out)); width: var(--br-arm);
   border: var(--br-w) solid var(--navy); pointer-events: none;
 }
-.hero-media::before { left: calc(-1 * var(--peek)); border-right: 0; border-radius: 6px 0 0 6px; }
-.hero-media::after { right: calc(-1 * var(--peek)); border-left: 0; border-radius: 0 6px 6px 0; }
-.hero-view {
-  position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--peek)); right: calc(-1 * var(--peek)); overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .45) calc(var(--peek) - var(--slide-gap)), #000 var(--peek), #000 calc(100% - var(--peek)), rgba(0, 0, 0, .45) calc(100% - var(--peek) + var(--slide-gap)), transparent 100%);
-          mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .45) calc(var(--peek) - var(--slide-gap)), #000 var(--peek), #000 calc(100% - var(--peek)), rgba(0, 0, 0, .45) calc(100% - var(--peek) + var(--slide-gap)), transparent 100%);
-}
+.hero-media::before { left: calc(-1 * var(--peek)); border-right: 0; border-radius: 8px 0 0 8px; }
+.hero-media::after { right: calc(-1 * var(--peek)); border-left: 0; border-radius: 0 8px 8px 0; }
+.hero-view { position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--peek)); right: calc(-1 * var(--peek)); overflow: hidden; }
 .hero-track { display: flex; gap: var(--slide-gap); height: 100%; transition: transform .7s cubic-bezier(.6, .05, .25, 1); }
 .hero.no-anim .hero-track, .hero.no-anim .hw, .hero.no-anim .slide { transition: none; }
 .slide {
   flex: 0 0 calc(100% - 2 * var(--peek)); height: 100%; position: relative; overflow: hidden; isolation: isolate;
   border-radius: 16px; container-type: inline-size;
   background: linear-gradient(90deg, #dcdcdc 0%, #ececec 22%, #f2f2f2 45%, #eaeaea 75%, #dbdbdb 100%);
-  clip-path: inset(8% 0 round 16px); transition: clip-path .7s cubic-bezier(.6, .05, .25, 1);
+  clip-path: inset(8% 0 round 16px); transition: clip-path .7s cubic-bezier(.6, .05, .25, 1), filter .7s ease;
+  filter: brightness(.78); /* 옆 배너 : 제 색 그대로, 조금 어둡게 (2026-12-12 하얗게 흐리던 것 대신) */
 }
-.slide.is-active { clip-path: inset(0 round 16px); }
+.slide.is-active { clip-path: inset(0 round 16px); filter: none; }
+@media (hover: hover) { .slide:not(.is-active):hover { filter: brightness(.9); } }
 .slide > .wrap { position: relative; height: 100%; max-width: none; padding: 0; }
 .slide-link { position: absolute; inset: 0; z-index: 4; }
 /* 배너 안 글자 · 그림 크기는 배너 폭 기준(cqw) → 화면이 줄면 같은 비율로 줄어듦 (PC 배너 폭 620 기준, 1cqw ≈ 6px) */
@@ -550,7 +548,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
    ========================================================= */
 @media (max-width: 1100px) {
   .hero-txt h1 { font-size: 38px; }
-  .hero { --peek: 42px; --slide-gap: 12px; --br-w: 6px; --br-arm: 22px; --br-out: 12px; }
+  .hero { --peek: 42px; --slide-gap: 12px; --br-w: 9px; --br-arm: 27px; --br-out: 14px; }
   .gh-in { column-gap: 40px; }
   .gh-nav > a { margin-right: 40px; }
   .quick ul { gap: 10px; }
@@ -562,7 +560,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 @media (max-width: 1023px) {
   /* 첫 화면 (태블릿) : 문구 왼쪽 · 배너 오른쪽은 그대로, 글자와 간격만 줄임 */
   .hero .hero-in { padding-top: 44px; padding-bottom: 56px; }
-  .hero { --peek: 30px; --slide-gap: 8px; --br-w: 5px; --br-arm: 16px; --br-out: 10px; }
+  .hero { --peek: 30px; --slide-gap: 8px; --br-w: 7px; --br-arm: 20px; --br-out: 11px; }
   .hero-txt { gap: 22px; }
   .hero-txt h1 { font-size: 32px; }
   .hero-checks { gap: 8px; }
@@ -601,7 +599,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   .gh-ext { margin-left: 26px; }
 
   /* 첫 화면 : 한 줄로 (문구 위 · 배너 아래), 배너 양옆은 화면 여백만큼만 살짝 */
-  .hero { --peek: 17px; --slide-gap: 6px; --br-w: 4px; --br-arm: 11px; --br-out: 8px; }
+  .hero { --peek: 17px; --slide-gap: 6px; --br-w: 5px; --br-arm: 13px; --br-out: 8px; }
   .slide { border-radius: 12px; clip-path: inset(8% 0 round 12px); }
   .slide.is-active { clip-path: inset(0 round 12px); }
   .hero-txt h1 { font-size: 30px; }
@@ -654,7 +652,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   .browse-go { font-size: 13px; }
   .browse-ico { right: 12px; bottom: 12px; width: 34px; height: 34px; }
 
-  .tabs { justify-content: flex-start; gap: 10px; margin: 44px -20px 32px; padding: 6px 20px 10px; overflow-x: auto; scrollbar-width: none; }
+  .tabs { justify-content: flex-start; gap: 10px; margin: 44px 0 32px; padding: 6px 20px 10px; overflow-x: auto; scrollbar-width: none; } /* 2026-12-12 margin -20 → 0 : 화면 밖으로 20 삐져나가던 것 고침 */
   .tabs::-webkit-scrollbar { display: none; }
   .tabs a { flex: none; width: auto; height: 48px; padding: 0 20px; font-size: 15px; }
 

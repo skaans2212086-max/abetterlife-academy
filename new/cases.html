@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>성공 사례 · 블랭크</title>
+<meta name="description" content="블랭크 수강생 분야별 성공 사례 게시판.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/home.css?v=202612130020">
+<link rel="stylesheet" href="css/cases.css?v=202612122310">
+<link rel="stylesheet" href="css/warm.css?v=202612130210">
+</head>
+<body class="cs-page warm">
+
+<!-- ===== 헤더 (시안 1과 같음) ===== -->
+<div class="gh-wrap">
+  <header class="gh" id="gh">
+    <div class="wrap gh-in">
+      <a class="gh-logo" href="index.html" aria-label="블랭크 홈">
+        <img class="mark" src="assets/logo-blank-mark-warm.svg" alt="">
+        <span class="word">블랭크</span>
+      </a>
+
+      <form class="gh-search" role="search" id="ghSearch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" placeholder="릴스, 블로그 강의 찾기" aria-label="강의·자료 검색">
+      </form>
+
+      <div class="gh-util">
+        <button type="button" class="gh-search-btn" id="ghSearchBtn" aria-label="검색 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <a href="#" class="gh-login">로그인</a>
+      </div>
+
+      <nav class="gh-nav" aria-label="주요 메뉴">
+        <a href="list.html?cat=lecture">강의</a>
+        <a href="list.html?cat=ebook">전자책</a>
+        <a href="detail.html" class="pre-bar">1:1 맞춤 교육</a>
+        <span class="gh-bar" aria-hidden="true"></span>
+        <div class="dd" id="dd">
+          <a href="list.html?cat=free" class="dd-btn" aria-haspopup="true">무료자료
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </a>
+          <div class="dd-menu">
+            <a href="detail.html"><span class="blank">무료자료 이름 1</span></a>
+            <a href="detail.html"><span class="blank">무료자료 이름 2</span></a>
+            <a href="detail.html"><span class="blank">무료자료 이름 3</span></a>
+            <a href="detail.html"><span class="blank">무료자료 이름 4</span></a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<!--
+  성공 사례 게시판 : 홈 '성공 사례관'의 '전체보기' · '분야별 성공 사례 보러가기'를 누르면 들어오는 곳.
+
+  사례 넣는 법 : 아래 <li class="cs-row" …> … </li> 한 덩어리를 복사해 내용만 바꾸면 됨
+    · 새 사례는 공지 바로 아래(맨 위)에 넣기 → 번호는 자동으로 매겨짐 (맨 위가 가장 큰 번호)
+    · data-field="" = 분야 버튼과 짝 (f1 · f2 · f3 · f4). 분야 버튼 이름은 cs-tabs 안에서 바꾸기
+    · 링크(href)는 지금 모두 case.html(사례 글 틀) — 사례 글이 생기면 그 파일 이름으로 바꾸기
+    · 한 쪽에 10개씩(js/cases.js 맨 위 PER_PAGE), 넘으면 쪽 번호가 자동으로 생김
+    · 실제 후기 · 실제 성과만 넣을 것 (지어낸 사례 금지)
+-->
+<main class="cs">
+
+  <div class="wrap">
+    <!-- 위쪽 배너 -->
+    <section class="cs-banner" aria-label="성공 사례 소개">
+      <div class="cs-banner-txt">
+        <p class="cs-banner-title">성공 사례</p>
+        <p class="cs-banner-sub"><span class="blank">게시판 소개 문구 첫 줄</span><br><span class="blank">게시판 소개 문구 둘째 줄</span></p>
+      </div>
+      <svg class="cs-banner-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M15 6.5H8.5v27H15" stroke="#fff" stroke-width="3.6"/>
+        <path d="M25 6.5h6.5v27H25" stroke="#fff" stroke-width="3.6"/>
+        <rect x="15" y="25.9" width="10" height="3.8" rx="1.9" fill="#5b8dff" stroke="none"/>
+      </svg>
+    </section>
+
+    <!-- 제목 + 사례 보내기 -->
+    <div class="cs-head">
+      <div>
+        <h1 class="cs-title">분야별 성공 사례</h1>
+        <p class="cs-sub">블랭크에서 배운 것으로 직접 만든 결과를 모아 두는 곳입니다.</p>
+      </div>
+      <a class="cs-send" href="https://open.kakao.com/o/gZ85spTi" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+        성공 사례 보내기
+      </a>
+    </div>
+
+    <!-- 분야 버튼 -->
+    <div class="cs-bar">
+      <ul class="cs-tabs" aria-label="분야 고르기">
+        <li><button type="button" data-field="all" aria-pressed="true">전체</button></li>
+        <li><button type="button" data-field="f1" aria-pressed="false"><span class="blank">분야 1</span></button></li>
+        <li><button type="button" data-field="f2" aria-pressed="false"><span class="blank">분야 2</span></button></li>
+        <li><button type="button" data-field="f3" aria-pressed="false"><span class="blank">분야 3</span></button></li>
+        <li><button type="button" data-field="f4" aria-pressed="false"><span class="blank">분야 4</span></button></li>
+      </ul>
+      <p class="cs-count" aria-live="polite">전체 <b id="csCount">0</b>건</p>
+    </div>
+
+    <!-- 게시판 -->
+    <div class="cs-board">
+      <div class="cs-row cs-row--head" aria-hidden="true">
+        <span class="c-no">번호</span><span class="c-title">제목</span><span class="c-author">작성자</span><span class="c-field">분야</span><span class="c-date">작성일</span>
+      </div>
+      <ul class="cs-list" id="csList">
+
+        <!-- 공지 : 늘 맨 위 (쪽을 넘겨도) -->
+        <li class="cs-row cs-row--notice" data-pin>
+          <span class="c-no"><b class="cs-pin">공지</b></span>
+          <a class="c-title" href="case.html"><span class="blank">공지 제목</span></a>
+          <span class="c-author">블랭크</span>
+          <span class="c-field"><i class="cs-chip cs-chip--notice">안내</i></span>
+          <span class="c-date"><span class="blank">0000-00-00</span></span>
+        </li>
+
+        <li class="cs-row" data-field="f1">
+          <span class="c-no"></span>
+          <a class="c-title" href="case.html"><span class="blank">사례 제목</span></a>
+          <span class="c-author"><span class="blank">작성자</span></span>
+          <span class="c-field"><i class="cs-chip"><span class="blank">분야 1</span></i></span>
+          <span class="c-date"><span class="blank">0000-00-00</span></span>
+        </li>
+        <li class="cs-row" data-field="f2">
+          <span class="c-no"></span>
+          <a class="c-title" href="case.html"><span class="blank">사례 제목</span></a>
+          <span class="c-author"><span class="blank">작성자</span></span>
+          <span class="c-field"><i class="cs-chip"><span class="blank">분야 2</span></i></span>
+          <span class="c-date"><span class="blank">0000-00-00</span></span>
+        </li>
+        <li class="cs-row" data-field="f3">
+          <span class="c-no"></span>
+          <a class="c-title" href="case.html"><span class="blank">사례 제목</span></a>
+          <span class="c-author"><span class="blank">작성자</span></span>
+          <span class="c-field"><i class="cs-chip"><span class="blank">분야 3</span></i></span>
+          <span class="c-date"><span class="blank">0000-00-00</span></span>
+        </li>
+        <li class="cs-row" data-field="f4">
+          <span class="c-no"></span>
+          <a class="c-title" href="case.html"><span class="blank">사례 제목</span></a>
+          <span class="c-author"><span class="blank">작성자</span></span>
+          <span class="c-field"><i class="cs-chip"><span class="blank">분야 4</span></i></span>
+          <span class="c-date"><span class="blank">0000-00-00</span></span>
+        </li>
+        <li class="cs-row" data-field="f1">
+          <span class="c-no"></span>
+          <a class="c-title" href="case.html"><span class="blank">사례 제목</span></a>
+          <span class="c-author"><span class="blank">작성자</span></span>
+          <span class="c-field"><i class="cs-chip"><span class="blank">분야 1</span></i></span>
+          <span class="c-date"><span class="blank">0000-00-00</span></span>
+        </li>
+        <li class="cs-row" data-field="f2">
+          <span class="c-no"></span>
+          <a class="c-title" href="case.html"><span class="blank">사례 제목</span></a>
+          <span class="c-author"><span class="blank">작성자</span></span>
+          <span class="c-field"><i class="cs-chip"><span class="blank">분야 2</span></i></span>
+          <span class="c-date"><span class="blank">0000-00-00</span></span>
+        </li>
+        <li class="cs-row" data-field="f3">
+          <span class="c-no"></span>
+          <a class="c-title" href="case.html"><span class="blank">사례 제목</span></a>
+          <span class="c-author"><span class="blank">작성자</span></span>
+          <span class="c-field"><i class="cs-chip"><span class="blank">분야 3</span></i></span>
+          <span class="c-date"><span class="blank">0000-00-00</span></span>
+        </li>
+        <li class="cs-row" data-field="f1">
+          <span class="c-no"></span>
+          <a class="c-title" href="case.html"><span class="blank">사례 제목</span></a>
+          <span class="c-author"><span class="blank">작성자</span></span>
+          <span class="c-field"><i class="cs-chip"><span class="blank">분야 1</span></i></span>
+          <span class="c-date"><span class="blank">0000-00-00</span></span>
+        </li>
+        <li class="cs-row" data-field="f4">
+          <span class="c-no"></span>
+          <a class="c-title" href="case.html"><span class="blank">사례 제목</span></a>
+          <span class="c-author"><span class="blank">작성자</span></span>
+          <span class="c-field"><i class="cs-chip"><span class="blank">분야 4</span></i></span>
+          <span class="c-date"><span class="blank">0000-00-00</span></span>
+        </li>
+        <li class="cs-row" data-field="f2">
+          <span class="c-no"></span>
+          <a class="c-title" href="case.html"><span class="blank">사례 제목</span></a>
+          <span class="c-author"><span class="blank">작성자</span></span>
+          <span class="c-field"><i class="cs-chip"><span class="blank">분야 2</span></i></span>
+          <span class="c-date"><span class="blank">0000-00-00</span></span>
+        </li>
+        <li class="cs-row" data-field="f3">
+          <span class="c-no"></span>
+          <a class="c-title" href="case.html"><span class="blank">사례 제목</span></a>
+          <span class="c-author"><span class="blank">작성자</span></span>
+          <span class="c-field"><i class="cs-chip"><span class="blank">분야 3</span></i></span>
+          <span class="c-date"><span class="blank">0000-00-00</span></span>
+        </li>
+        <li class="cs-row" data-field="f1">
+          <span class="c-no"></span>
+          <a class="c-title" href="case.html"><span class="blank">사례 제목</span></a>
+          <span class="c-author"><span class="blank">작성자</span></span>
+          <span class="c-field"><i class="cs-chip"><span class="blank">분야 1</span></i></span>
+          <span class="c-date"><span class="blank">0000-00-00</span></span>
+        </li>
+
+        <li class="cs-empty" id="csEmpty" hidden>찾는 사례가 없습니다.</li>
+      </ul>
+    </div>
+
+    <!-- 쪽 번호 -->
+    <nav class="cs-pager" id="csPager" aria-label="쪽 번호"></nav>
+
+    <!-- 검색 -->
+    <form class="cs-search" id="csSearch" role="search">
+      <select aria-label="검색 범위">
+        <option value="title">제목</option>
+        <option value="author">작성자</option>
+      </select>
+      <input type="search" placeholder="검색어를 입력하세요" aria-label="검색어">
+      <button type="submit">검색</button>
+    </form>
+  </div>
+
+  <!-- ===== 분류별로 둘러보기 : 페이지 끝에서 멈추지 않고 다른 목록으로 이어짐 (목록 · 상세 페이지 공통) ===== -->
+  <section class="wrap browse" aria-labelledby="browseTitle">
+    <h2 class="browse-h" id="browseTitle">분류별로 둘러보기</h2>
+    <ul class="browse-list">
+      <li data-cat="live"><a href="list.html?cat=live"><strong>프로그램 베스트</strong><span class="browse-go">모두보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><svg class="browse-ico browse-ico--live" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="6" fill="#e5394a"/><text x="24" y="28.6" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" fill="#fff">LIVE</text><circle cx="24" cy="7.5" r="4.5" fill="#e5394a"/><path d="M22.6 5.4v4.2l3.4-2.1z" fill="#fff"/></svg></a></li>
+      <li data-cat="lecture"><a href="list.html?cat=lecture"><strong>강의</strong><span class="browse-go">모두보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><svg class="browse-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="26" rx="4"/><path d="M20.5 17.5v9l8-4.5z"/><path d="M16 41h16"/></svg></a></li>
+      <li data-cat="ebook"><a href="list.html?cat=ebook"><strong>전자책</strong><span class="browse-go">모두보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><svg class="browse-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13c-4-3-10-3.5-15-2v25c5-1.5 11-1 15 2 4-3 10-3.5 15-2V11c-5-1.5-11-1-15 2z"/><path d="M24 13v25"/></svg></a></li>
+      <li data-cat="free"><a href="list.html?cat=free"><strong>무료 자료</strong><span class="browse-go">모두보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><svg class="browse-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="17" width="34" height="9" rx="2"/><path d="M10 26v14h28V26M24 17v23"/><path d="M24 17c-3-6-11-7-11-2.5S20 17 24 17zM24 17c3-6 11-7 11-2.5S28 17 24 17z"/></svg></a></li>
+    </ul>
+  </section>
+
+</main>
+
+<!-- ===== 푸터 (시안 1과 같음) ===== -->
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div>
+      <nav class="ft-links" aria-label="안내">
+        <a href="#">공지사항</a>
+        <a href="#">이용약관</a>
+        <a href="#">환불정책</a>
+        <a href="#"><b>개인정보처리방침</b></a>
+        <a href="#">자주 묻는 질문</a>
+      </nav>
+      <address class="ft-info">
+        주식회사 어베러라이프 <i></i> 대표이사 정준호 <i></i> 개인정보책임관리자 정준호<br>
+        사업자번호 262-86-02901 <i></i> 통신판매신고번호 제 2025-서울서초-3824호<br>
+        서울특별시 서초구 사평대로53길 94, 어베러빌딩 2층 <i></i> 대표전화 <a href="tel:01026419218">010-2641-9218</a> <i></i> 이메일 <span class="blank">OO@OO.com</span>
+      </address>
+      <p class="ft-copy">© 2026 BLANK. All rights reserved.</p>
+    </div>
+    <a class="ft-logo" href="index.html" aria-label="블랭크 홈">
+      <img class="mark" src="assets/logo-blank-mark-warm.svg" alt="">
+      <span class="word">블랭크</span>
+    </a>
+  </div>
+</footer>
+
+<!-- 카카오톡 상담 (오픈채팅) -->
+<a class="fab" href="https://open.kakao.com/o/gZ85spTi" target="_blank" rel="noopener" aria-label="카카오톡으로 문의하기">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h24a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-7 6v-6H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#14254a"/><circle cx="13" cy="20" r="2" fill="#fff"/><circle cx="20" cy="20" r="2" fill="#fff"/><circle cx="27" cy="20" r="2" fill="#fff"/><path d="M38 18h2a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-1v5l-6-5H24a4 4 0 0 1-4-4v-2" fill="#c9d3e6"/></svg>
+</a>
+
+<!-- 시안 안내 (완성 후 삭제) -->
+<aside class="draft-note" id="draftNote">
+  <p><b>성공 사례 게시판 시안</b> · 빗금 칸 = 사진 자리 · <span class="blank">노란 칸</span> = 채울 내용</p>
+  <div>
+    <button type="button" id="draftToggle">노란 칸 표시 끄기</button>
+    <button type="button" id="draftClose" aria-label="시안 안내 닫기">×</button>
+  </div>
+</aside>
+
+<script src="js/cases.js?v=202612122300"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+/* =========================================================
+   블랭크 — 성공 사례 게시판(cases.html) + 사례 글 하나(case.html)
+   구성은 사용자가 준 레퍼런스(pudufu 라운지 피드백 게시판)를 따름
+   머리글 · 바닥글 · 빈칸 표시 · '분류별로 둘러보기'는 css/home.css 것을 같이 씀
+   ========================================================= */
+.cs {
+  --cs-line: #e5e7eb;     /* 표 테두리 */
+  --cs-line2: #eef0f3;    /* 줄 사이 선 */
+  --cs-sub: #6b7280;      /* 보조 글자 */
+  --cs-mute: #9ca3af;     /* 흐린 글자 (번호 · 날짜) */
+  --cs-notice: #fffbeb;   /* 공지 줄 바탕 */
+}
+
+/* ---------- 위쪽 배너 : 둥근 어두운 띠 ---------- */
+.cs-banner {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  min-height: 161px; margin-top: 48px; padding: 32px 56px; border-radius: 16px;
+  background:
+    radial-gradient(60% 140% at 100% 0%, rgba(83, 121, 243, .38), transparent 60%),
+    radial-gradient(50% 120% at 0% 120%, rgba(49, 98, 172, .35), transparent 60%),
+    linear-gradient(120deg, #14213a 0%, #0d1628 100%);
+  color: #fff;
+}
+.cs-banner-title { font-size: 32px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+.cs-banner-sub { margin-top: 10px; font-size: 18px; font-weight: 500; line-height: 1.6; color: rgba(255, 255, 255, .78); }
+.cs-banner .blank { background: rgba(255, 214, 64, .22); color: #ffe27a; box-shadow: inset 0 -2px 0 #ffd23f; }
+.hide-blanks .cs-banner .blank { background: none; box-shadow: none; color: inherit; }
+.cs-banner-mark { flex: none; width: 118px; height: 118px; margin-right: 8px; opacity: .95; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- 제목 + 사례 보내기 ---------- */
+.cs-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: 56px; }
+.cs-title { font-size: 32px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; color: var(--navy); }
+.cs-sub { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--cs-sub); }
+.cs-send {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 44px; padding: 0 20px; border-radius: 8px;
+  background: var(--point); color: #fff; font-size: 15px; font-weight: 600; transition: background .15s;
+}
+.cs-send svg { width: 17px; height: 17px; }
+.cs-send:hover { background: #3f66e6; }
+
+/* ---------- 분야 버튼 + 개수 ---------- */
+.cs-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 32px; }
+.cs-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.cs-tabs button {
+  height: 38px; padding: 0 16px; border: 1px solid var(--cs-line); border-radius: 999px;
+  font-size: 15px; font-weight: 500; color: #555; background: #fff; transition: border-color .15s, background .15s, color .15s;
+}
+.cs-tabs button:hover { border-color: #c7ccd6; }
+.cs-tabs button[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: #fff; font-weight: 600; }
+.cs-tabs .blank { padding: 0 .2em; }
+.cs-count { flex: none; font-size: 14px; color: var(--cs-sub); }
+.cs-count b { font-weight: 700; color: var(--navy); }
+
+/* ---------- 게시판 ---------- */
+.cs-board { margin-top: 16px; }
+.cs-row {
+  position: relative; display: grid; grid-template-columns: 80px minmax(0, 1fr) 129px 96px 148px; align-items: center;
+  min-height: 56px; border-bottom: 1px solid var(--cs-line2); font-size: 15px; text-align: center;
+}
+.cs-row[hidden] { display: none; }
+.cs-row--head {
+  min-height: 46px; border: 1px solid var(--cs-line); border-radius: 8px; background: #f8fafc;
+  font-size: 14px; font-weight: 600; color: #4b5563;
+}
+.cs-row--head > span { font-size: 14px; color: #4b5563; }
+.cs-row--head .c-title { text-align: center; }
+.cs-row:not(.cs-row--head):hover { background: #fafbfd; }
+.cs-row--notice, .cs-row--notice:not(.cs-row--head):hover { background: var(--cs-notice); }
+
+.c-no { font-size: 14px; color: var(--cs-mute); font-variant-numeric: tabular-nums; }
+.c-title {
+  padding: 0 16px; overflow: hidden; text-align: left; white-space: nowrap; text-overflow: ellipsis;
+  font-weight: 500; color: #222;
+}
+a.c-title::after { content: ""; position: absolute; inset: 0; } /* 줄 어디를 눌러도 글로 들어감 */
+.cs-row:hover a.c-title { color: var(--brand); }
+.cs-row--notice .c-title { font-weight: 700; }
+.c-author { padding: 0 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #444; }
+.c-date { font-size: 14px; color: var(--cs-mute); font-variant-numeric: tabular-nums; }
+
+.cs-pin { display: inline-block; padding: 2px 8px; border-radius: 4px; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; line-height: 18px; }
+.cs-chip {
+  display: inline-block; max-width: 100%; padding: 3px 10px; border-radius: 999px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  background: #eef3ff; color: var(--brand); font-size: 13px; font-weight: 600; font-style: normal; line-height: 18px; vertical-align: middle;
+}
+.cs-chip--notice { background: #fdecc8; color: #9a6200; }
+.cs-chip .blank { padding: 0 .2em; }
+
+.cs-empty { padding: 72px 0; border-bottom: 1px solid var(--cs-line2); text-align: center; font-size: 15px; color: #8f8f8f; }
+
+/* ---------- 쪽 번호 ---------- */
+.cs-pager { display: flex; justify-content: center; gap: 6px; margin-top: 40px; }
+.cs-pager:empty { display: none; }
+.cs-pager button {
+  display: grid; place-items: center; min-width: 36px; height: 36px; padding: 0 6px; border-radius: 8px;
+  font-size: 15px; color: #333; transition: background .15s;
+}
+.cs-pager button:hover:not(:disabled):not([aria-current]) { background: #f3f4f6; }
+.cs-pager button[aria-current="page"] { background: var(--point); color: #fff; font-weight: 600; }
+.cs-pager button:disabled { color: #c4c7cf; cursor: default; }
+.cs-pager svg { width: 18px; height: 18px; }
+
+/* ---------- 검색 ---------- */
+.cs-search { display: flex; justify-content: center; gap: 8px; margin-top: 32px; }
+.cs-search select, .cs-search input {
+  height: 42px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff;
+  font: inherit; font-size: 15px; color: #222; outline: none; transition: border-color .15s;
+}
+.cs-search select {
+  -webkit-appearance: none; appearance: none; width: 100px; padding: 0 30px 0 12px; cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center / 16px;
+}
+.cs-search input { width: 280px; padding: 0 14px; }
+.cs-search input::placeholder { color: #a7a7a7; }
+.cs-search select:focus, .cs-search input:focus { border-color: var(--brand); }
+.cs-search button { height: 42px; padding: 0 22px; border-radius: 8px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 600; transition: background .15s; }
+.cs-search button:hover { background: #0f1c33; }
+
+/* =========================================================
+   사례 글 하나 (case.html)
+   ========================================================= */
+.cs-post-wrap { max-width: calc(840px + 48px); }
+.cs-backbar { padding-top: 20px; }
+.cs-back, .cs-list-btn { display: inline-flex; align-items: center; justify-content: center; transition: background .15s, color .15s; }
+.cs-back {
+  gap: 6px; height: 36px; padding: 0 10px; margin-left: -10px; border-radius: 8px;
+  font-size: 16px; font-weight: 500; color: #555;
+}
+.cs-back svg { width: 18px; height: 18px; }
+.cs-back:hover { background: #f3f4f6; color: var(--navy); }
+
+.cs-post { margin-top: 24px; }
+.cs-post-head { padding-bottom: 28px; border-bottom: 1px solid var(--cs-line); }
+.cs-post-cat { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--cs-sub); }
+.cs-post-cat a:hover { color: var(--navy); }
+.cs-post-cat svg { width: 14px; height: 14px; color: #c0c4cc; }
+.cs-post-title { margin-top: 14px; font-size: 30px; font-weight: 700; line-height: 1.4; letter-spacing: -.02em; color: var(--navy); }
+.cs-post-meta { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 14px; color: var(--cs-mute); }
+.cs-post-meta i { width: 1px; height: 10px; background: #d1d5db; }
+
+.cs-post-body { padding: 40px 0 8px; }
+.cs-post-body p { margin-top: 20px; font-size: 17px; line-height: 1.8; color: #333; }
+.cs-post-shot { aspect-ratio: 16 / 10; margin-top: 28px; border-radius: 12px; overflow: hidden; }
+.cs-post-body > :first-child { margin-top: 0; }
+
+.cs-post-product {
+  display: flex; align-items: center; gap: 16px; margin-top: 40px; padding: 14px 20px 14px 14px;
+  border: 1px solid var(--cs-line); border-radius: 14px; transition: box-shadow .2s, border-color .2s;
+}
+.cs-post-product:hover { border-color: #d5dae3; box-shadow: 0 10px 24px rgba(15, 23, 42, .08); }
+.cs-post-product-thumb { flex: none; width: 128px; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; }
+.cs-post-product-thumb .ph { font-size: 13px; }
+.cs-post-product-txt { flex: 1; min-width: 0; }
+.cs-post-product-txt small { display: block; font-size: 13px; color: var(--cs-sub); }
+.cs-post-product-txt b { display: block; margin-top: 4px; font-size: 17px; font-weight: 700; color: var(--navy); }
+.cs-post-product-go { flex: none; display: inline-flex; align-items: center; gap: 2px; font-size: 14px; font-weight: 600; color: var(--brand); }
+.cs-post-product-go svg { width: 16px; height: 16px; transition: transform .2s; }
+.cs-post-product:hover .cs-post-product-go svg { transform: translateX(3px); }
+
+.cs-post-nav { margin-top: 48px; border-top: 1px solid var(--navy); }
+.cs-post-nav a {
+  display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center;
+  min-height: 56px; padding: 0 8px; border-bottom: 1px solid var(--cs-line2); transition: background .15s;
+}
+.cs-post-nav a:hover { background: #fafbfd; }
+.cs-post-nav-k { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--cs-sub); }
+.cs-post-nav-k svg { width: 16px; height: 16px; }
+.cs-post-nav b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 15px; font-weight: 500; color: #222; }
+
+.cs-post-actions { display: flex; justify-content: center; gap: 10px; margin-top: 32px; }
+.cs-list-btn { height: 44px; padding: 0 28px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; font-weight: 600; color: var(--navy); }
+.cs-list-btn:hover { background: #f3f4f6; }
+
+/* =========================================================
+   반응형
+   ========================================================= */
+@media (max-width: 1023px) {
+  .cs-banner { padding: 28px 40px; }
+  .cs-row { grid-template-columns: 64px minmax(0, 1fr) 110px 92px 112px; }
+}
+
+@media (max-width: 767px) {
+  .cs-banner { min-height: 0; margin-top: 24px; padding: 26px 22px; border-radius: 14px; }
+  .cs-banner-title { font-size: 24px; }
+  .cs-banner-sub { margin-top: 6px; font-size: 14px; }
+  .cs-banner-mark { width: 64px; height: 64px; margin-right: 0; }
+
+  .cs-head { flex-direction: column; align-items: flex-start; gap: 16px; margin-top: 36px; }
+  .cs-title { font-size: 24px; }
+  .cs-sub { margin-top: 6px; font-size: 14px; }
+  .cs-send { height: 40px; padding: 0 16px; font-size: 14px; }
+
+  .cs-bar { flex-direction: column; align-items: stretch; gap: 12px; margin-top: 24px; }
+  .cs-tabs { flex-wrap: nowrap; margin: 0 -24px; padding: 0 24px; overflow-x: auto; scrollbar-width: none; }
+  .cs-tabs::-webkit-scrollbar { display: none; }
+  .cs-tabs button { flex: none; height: 34px; padding: 0 13px; font-size: 14px; white-space: nowrap; }
+  .cs-count { font-size: 13px; }
+
+  /* 폰 : 한 줄 = 위 제목, 아래 분야 · 작성자 · 날짜 */
+  .cs-board { margin-top: 8px; border-top: 1px solid var(--navy); }
+  .cs-row--head { display: none; }
+  .cs-row {
+    grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: "title title title" "field author date";
+    column-gap: 8px; row-gap: 8px; justify-items: start; min-height: 0; padding: 14px 4px; text-align: left;
+  }
+  .c-no { display: none; }
+  .c-title { grid-area: title; padding: 0; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.45; }
+  .c-field { grid-area: field; }
+  .c-author { grid-area: author; padding: 0; font-size: 13px; color: var(--cs-sub); }
+  .c-date { grid-area: date; font-size: 13px; }
+  .cs-row--notice { padding-left: 8px; padding-right: 8px; }
+  .cs-row--notice .c-no { display: block; grid-area: field; }
+  .cs-row--notice .c-field { display: none; }
+  .cs-chip { padding: 2px 8px; font-size: 12px; }
+  .cs-empty { padding: 56px 0; font-size: 14px; }
+
+  .cs-pager { gap: 2px; margin-top: 28px; }
+  .cs-pager button { min-width: 32px; height: 32px; font-size: 14px; }
+  .cs-search { margin-top: 24px; gap: 6px; }
+  .cs-search select { width: 84px; height: 40px; font-size: 14px; }
+  .cs-search input { flex: 1; min-width: 0; width: auto; height: 40px; font-size: 14px; }
+  .cs-search button { height: 40px; padding: 0 16px; font-size: 14px; }
+
+  /* 사례 글 */
+  .cs-backbar { padding-top: 12px; }
+  .cs-back { height: 32px; font-size: 15px; }
+  .cs-post { margin-top: 16px; }
+  .cs-post-head { padding-bottom: 20px; }
+  .cs-post-cat { font-size: 13px; }
+  .cs-post-title { margin-top: 10px; font-size: 22px; }
+  .cs-post-meta { margin-top: 10px; font-size: 13px; }
+  .cs-post-body { padding-top: 28px; }
+  .cs-post-body p { margin-top: 16px; font-size: 16px; line-height: 1.75; }
+  .cs-post-shot { margin-top: 20px; border-radius: 10px; }
+  .cs-post-product { gap: 12px; margin-top: 32px; padding: 12px 14px 12px 12px; }
+  .cs-post-product-thumb { width: 88px; }
+  .cs-post-product-txt small { font-size: 12px; }
+  .cs-post-product-txt b { font-size: 15px; }
+  .cs-post-product-go { font-size: 13px; }
+  .cs-post-nav { margin-top: 36px; }
+  .cs-post-nav a { grid-template-columns: 80px minmax(0, 1fr); min-height: 52px; padding: 0 4px; }
+  .cs-post-nav-k { font-size: 13px; }
+  .cs-post-nav b { font-size: 14px; }
+  .cs-post-actions { margin-top: 24px; }
+  .cs-list-btn { height: 40px; padding: 0 22px; font-size: 14px; }
+  .cs-post-actions .cs-send { height: 40px; }
+}
+
+@media (max-width: 374px) {
+  .cs-post-product-go { display: none; }
+}
