@@ -105,15 +105,20 @@
   else wide.addListener(placeFaq);
   placeFaq();
 
-  /* ---------- 시안 안내 (완성 후 삭제) ---------- */
-  var note = document.getElementById('draftNote');
-  var toggle = document.getElementById('draftToggle');
-  if (note) {
-    toggle.addEventListener('click', function () {
-      var hidden = document.body.classList.toggle('hide-blanks');
-      toggle.textContent = hidden ? '노란 칸 표시 켜기' : '노란 칸 표시 끄기';
+  /* ---------- 시안 안내 상자 : 내 컴퓨터에서 볼 때(또는 주소 끝에 ?draft)만 나옴, 실제 홈페이지에는 없음.
+     켜고 끄는 기준은 html 맨 위 작은 코드 (거기서 html 에 is-draft 또는 hide-blanks 를 붙임) ---------- */
+  if (document.documentElement.classList.contains('is-draft')) {
+    var note = document.createElement('aside');
+    note.className = 'draft-note';
+    note.innerHTML = '<p><b>시안</b> · 빗금 칸 = 사진 · 영상 자리 · <span class="blank">노란 칸</span> = 채울 내용 <small>(실제 홈페이지에는 노란 칸 · 이 상자 안 보임)</small></p>' +
+      '<div><button type="button">노란 칸 표시 끄기</button><button type="button" aria-label="시안 안내 닫기">×</button></div>';
+    document.body.appendChild(note);
+    var noteBtn = note.querySelectorAll('button');
+    noteBtn[0].addEventListener('click', function () {
+      var hidden = document.documentElement.classList.toggle('hide-blanks');
+      noteBtn[0].textContent = hidden ? '노란 칸 표시 켜기' : '노란 칸 표시 끄기';
     });
-    document.getElementById('draftClose').addEventListener('click', function () { note.classList.add('gone'); });
+    noteBtn[1].addEventListener('click', function () { note.classList.add('gone'); });
   }
 })();
 

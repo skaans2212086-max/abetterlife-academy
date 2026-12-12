@@ -3,11 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+  /* 노란 칸(채울 내용 표시) : 실제 홈페이지에서는 끔. 내 컴퓨터에서 열어 볼 때(파일 · 127.0.0.1 · localhost)나
+     주소 끝에 ?draft 를 붙이면 켜지고, 왼쪽 아래에 끄고 켜는 상자가 나옴 (?draft=0 이면 다시 끔) */
+  (function (l, h) {
+    var d = l.protocol === 'file:' || /^(localhost|127\.0\.0\.1|)$/.test(l.hostname);
+    try { var m = /[?&]draft(=(\w*))?/.exec(l.search); if (m) sessionStorage.setItem('draft', m[2] === '0' ? '' : '1'); if (sessionStorage.getItem('draft')) d = true; } catch (e) {}
+    h.classList.add(d ? 'is-draft' : 'hide-blanks');
+  })(location, document.documentElement);
+</script>
 <title>상품 상세 · 블랭크</title>
 <meta name="description" content="블랭크 상품 상세 페이지.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="css/home.css?v=202612130020">
+<link rel="stylesheet" href="css/home.css?v=202612130300">
 <link rel="stylesheet" href="css/detail.css?v=202612121810">
 <link rel="stylesheet" href="css/warm.css?v=202612130210">
 </head>
@@ -611,6 +620,6 @@
 </a>
 
 
-<script src="js/detail.js?v=202612121800"></script>
+<script src="js/detail.js?v=202612130300"></script>
 </body>
 </html>
