@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+  /* 주소가 폴더인데 끝에 / 가 없으면(예: 사이트.com/new) / 를 붙여 다시 열기 — 안 붙이면 css · 그림 경로가 어긋나 화면이 깨짐 */
+  (function (p) { if (p.length > 1 && !/\/$/.test(p) && !/\.[a-z0-9]+$/i.test(p)) location.replace(p + '/' + location.search + location.hash); })(location.pathname);
+</script>
 <title>블랭크</title>
 <meta name="description" content="블랭크. 무료 LIVE 특강, 1:1 맞춤 교육, 전자책과 무료 자료를 한곳에서 만나보세요.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
