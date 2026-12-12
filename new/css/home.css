@@ -280,6 +280,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 /* 상품 4개씩 (말풍선 · 모든 OO 같이 씀) */
 .qgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 20px; }
 .qall .sec-head { margin-bottom: 18px; }
+/* '모두보기'는 베스트 줄이 아니라 '모든 OO' 제목 옆에 (2026-12-13) */
+.qall .sec-ctrl a { display: inline-flex; align-items: center; gap: 2px; }
+.qall .sec-ctrl svg { width: 20px; height: 20px; stroke-width: 2; }
 /* 칸이 좁을 때(폰 2줄) 할인 가격이 카드 밖으로 삐져나가지 않게 : 원래 가격(줄 그은 것)은 자리가 모자라면 다음 줄로 */
 .qgrid .card-price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
 .qgrid .card-off, .qgrid .card-was { margin: 0; }

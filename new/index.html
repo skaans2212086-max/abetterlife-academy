@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/home.css?v=202612131300">
+<link rel="stylesheet" href="css/home.css?v=202612131500">
 <!-- 색 테마 (2026-12-12 확정 : 따뜻한 먹색 + 체리 빨강 + 크림 · 살구색, 시니어용 큰 글씨) -->
 <link rel="stylesheet" href="css/warm.css?v=202612131200">
 </head>
@@ -62,9 +62,9 @@
       </div>
 
       <nav class="gh-nav" aria-label="주요 메뉴">
-        <a href="list.html?cat=lecture">강의</a>
+        <a href="list.html?cat=live">프로그램</a>
         <a href="list.html?cat=ebook">전자책</a>
-        <a href="detail.html" class="pre-bar">1:1 맞춤 교육</a>
+        <a href="list.html?cat=lecture" class="pre-bar">초효율 강의</a>
         <span class="gh-bar" aria-hidden="true"></span>
         <div class="dd" id="dd">
           <a href="list.html?cat=free" class="dd-btn" aria-haspopup="true">무료자료
@@ -266,7 +266,6 @@
         <h2>프로그램 베스트</h2>
         <div class="sec-ctrl">
           <button type="button" class="r-prev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <a href="list.html?cat=live">모두보기</a>
           <button type="button" class="r-next" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
@@ -324,7 +323,7 @@
 
     <!-- 모든 프로그램 -->
     <section class="sec wrap qall" id="all-live">
-      <div class="sec-head"><h2>모든 프로그램</h2></div>
+      <div class="sec-head"><h2>모든 프로그램</h2><div class="sec-ctrl"><a href="list.html?cat=live">모두보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div></div>
       <div class="qgrid">
         <article class="card">
           <a href="detail.html" class="card-link">
@@ -456,7 +455,6 @@
         <h2>전자책 베스트</h2>
         <div class="sec-ctrl">
           <button type="button" class="r-prev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <a href="list.html?cat=ebook">모두보기</a>
           <button type="button" class="r-next" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
@@ -499,7 +497,7 @@
 
     <!-- 모든 전자책 -->
     <section class="sec wrap qall" id="all-ebook">
-      <div class="sec-head"><h2>모든 전자책</h2></div>
+      <div class="sec-head"><h2>모든 전자책</h2><div class="sec-ctrl"><a href="list.html?cat=ebook">모두보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div></div>
       <div class="qgrid">
         <article class="card">
           <a href="detail.html" class="card-link">
@@ -625,13 +623,12 @@
       </div>
     </div>
 
-    <!-- ===== 강의 베스트 (모두보기 = 강의 목록 판매순) ===== -->
+    <!-- ===== 강의 베스트 (모두보기는 아래 '모든 강의' 제목 옆) ===== -->
     <section class="sec wrap" id="sec-lecture-best" data-rail>
       <div class="sec-head">
         <h2>강의 베스트</h2>
         <div class="sec-ctrl">
           <button type="button" class="r-prev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <a href="list.html?cat=lecture&amp;sort=sales">모두보기</a>
           <button type="button" class="r-next" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
@@ -696,7 +693,7 @@
 
     <!-- 모든 강의 -->
     <section class="sec wrap qall" id="all-lecture">
-      <div class="sec-head"><h2>모든 강의</h2></div>
+      <div class="sec-head"><h2>모든 강의</h2><div class="sec-ctrl"><a href="list.html?cat=lecture">모두보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div></div>
       <div class="qgrid">
         <article class="card">
         <a href="detail.html" class="card-link">
@@ -843,7 +840,6 @@
         <h2>무료 자료 베스트</h2>
         <div class="sec-ctrl">
           <button type="button" class="r-prev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <a href="list.html?cat=free">모두보기</a>
           <button type="button" class="r-next" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
@@ -898,7 +894,7 @@
 
     <!-- 모든 무료자료 -->
     <section class="sec wrap qall" id="all-free">
-      <div class="sec-head"><h2>모든 무료자료</h2></div>
+      <div class="sec-head"><h2>모든 무료자료</h2><div class="sec-ctrl"><a href="list.html?cat=free">모두보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div></div>
       <div class="qgrid">
         <article class="card">
           <a href="detail.html" class="card-link">
