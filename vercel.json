@@ -1,6 +1,7 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/lecture.html", "permanent": false },
-    { "source": "/index.html", "destination": "/lecture.html", "permanent": false }
+    { "source": "/", "destination": "/new/", "permanent": false },
+    { "source": "/index.html", "destination": "/new/", "permanent": false },
+    { "source": "/lecture.html", "destination": "/new/", "permanent": false }
   ]
 }
