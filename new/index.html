@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/home.css?v=202612131500">
+<link rel="stylesheet" href="css/home.css?v=202612131700">
 <!-- 색 테마 (2026-12-12 확정 : 따뜻한 먹색 + 체리 빨강 + 크림 · 살구색, 시니어용 큰 글씨) -->
 <link rel="stylesheet" href="css/warm.css?v=202612131200">
 </head>
@@ -977,21 +977,28 @@
     </div>
 
     <div class="wrap cases-bottom">
+      <!-- 후기 카드 : 누르면 후기 글(case.html). 실제 후기가 생기면 그 글 파일 이름으로 바꾸기 -->
       <div class="rail">
         <article class="case">
-          <div class="case-thumb"><div class="ph ph--dark">후기 사진 자리<small>후기 캡처 · 성과 자료</small></div></div>
-          <p class="case-meta"><span class="blank">분야 | 분류</span></p>
-          <p class="case-desc"><span class="blank">성과 한 줄</span></p>
+          <a href="case.html" class="case-link">
+            <div class="case-thumb"><div class="ph ph--dark">후기 사진 자리<small>후기 캡처 · 성과 자료</small></div></div>
+            <p class="case-meta"><span class="blank">분야 | 분류</span></p>
+            <p class="case-desc"><span class="blank">성과 한 줄</span></p>
+          </a>
         </article>
         <article class="case">
-          <div class="case-thumb"><div class="ph ph--dark">후기 사진 자리<small>후기 캡처 · 성과 자료</small></div></div>
-          <p class="case-meta"><span class="blank">분야 | 분류</span></p>
-          <p class="case-desc"><span class="blank">성과 한 줄</span></p>
+          <a href="case.html" class="case-link">
+            <div class="case-thumb"><div class="ph ph--dark">후기 사진 자리<small>후기 캡처 · 성과 자료</small></div></div>
+            <p class="case-meta"><span class="blank">분야 | 분류</span></p>
+            <p class="case-desc"><span class="blank">성과 한 줄</span></p>
+          </a>
         </article>
         <article class="case">
-          <div class="case-thumb"><div class="ph ph--dark">후기 사진 자리<small>후기 캡처 · 성과 자료</small></div></div>
-          <p class="case-meta"><span class="blank">분야 | 분류</span></p>
-          <p class="case-desc"><span class="blank">성과 한 줄</span></p>
+          <a href="case.html" class="case-link">
+            <div class="case-thumb"><div class="ph ph--dark">후기 사진 자리<small>후기 캡처 · 성과 자료</small></div></div>
+            <p class="case-meta"><span class="blank">분야 | 분류</span></p>
+            <p class="case-desc"><span class="blank">성과 한 줄</span></p>
+          </a>
         </article>
       </div>
       <div class="cases-more">
@@ -1066,16 +1073,15 @@
 
   <!-- ===== 분류 탭 ===== -->
   <nav class="tabs wrap" aria-label="분류">
-    <a href="list.html?cat=live" class="on"><span class="tab-star" aria-hidden="true">★</span>베스트</a>
-    <a href="list.html?cat=lecture">강의</a>
+    <a href="list.html?cat=live" class="on">프로그램</a>
     <a href="list.html?cat=ebook">전자책</a>
-    <a href="detail.html">1:1 교육</a>
+    <a href="list.html?cat=lecture">초효율 강의</a>
     <a href="list.html?cat=free">무료자료</a>
   </nav>
 
-  <!-- ===== 처음이라면 배너 ===== -->
+  <!-- ===== 처음이라면 배너 : start.html (블랭크가 처음이라면 안내 페이지, 2026-12-13 만듦 — 내용은 나중에) ===== -->
   <div class="wrap">
-    <a class="first" href="https://abetterlife01.com/" target="_blank" rel="noopener">
+    <a class="first" href="start.html">
       <span class="first-streak" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></span>
       <img class="first-guide" src="assets/tmp-nuna-avatar.jpg" alt="" width="324" height="324">
       <strong>블랭크가 처음이라면</strong>

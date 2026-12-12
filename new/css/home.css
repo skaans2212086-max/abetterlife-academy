@@ -482,6 +482,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .case-hl em { font-style: normal; color: #5d82ff; }
 .case-meta { margin-top: 12px; font-size: 13px; line-height: 20px; font-weight: 600; color: #888; }
 .case-desc { margin-top: 4px; font-size: 15px; line-height: 21px; font-weight: 700; color: #000; }
+/* 후기 카드 : 누르면 후기 글(case.html)로 — 상품 카드처럼 마우스를 올리면 살짝 떠오름 (2026-12-13 개미지옥 점검) */
+.case-link { display: block; }
+.case-link .case-thumb { transition: transform .25s, box-shadow .25s; }
+.case-link:hover .case-thumb { transform: translateY(-4px); box-shadow: 0 14px 26px rgba(0, 0, 0, .1); }
 .cases-more { display: flex; justify-content: center; margin-top: 50px; }
 .btn-pill {
   display: inline-flex; align-items: center; justify-content: space-between; width: 345px; height: 53px; padding: 0 34px 0 45px; border-radius: 27px;

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+  /* 노란 칸(채울 내용 표시) : 실제 홈페이지에서는 끔. 내 컴퓨터에서 열어 볼 때(파일 · 127.0.0.1 · localhost)나
+     주소 끝에 ?draft 를 붙이면 켜지고, 왼쪽 아래에 끄고 켜는 상자가 나옴 (?draft=0 이면 다시 끔) */
+  (function (l, h) {
+    var d = l.protocol === 'file:' || /^(localhost|127\.0\.0\.1|)$/.test(l.hostname);
+    try { var m = /[?&]draft(=(\w*))?/.exec(l.search); if (m) sessionStorage.setItem('draft', m[2] === '0' ? '' : '1'); if (sessionStorage.getItem('draft')) d = true; } catch (e) {}
+    h.classList.add(d ? 'is-draft' : 'hide-blanks');
+  })(location, document.documentElement);
+</script>
+<title>블랭크가 처음이라면 · 블랭크</title>
+<meta name="description" content="블랭크를 처음 찾은 분을 위한 안내.">
+<!-- 링크 미리보기 (카톡 · 문자 · 인스타 등에 링크를 보낼 때 뜨는 그림 · 제목 · 설명). 그림 = assets/og-blank.jpg (블랭크 로고)
+     그림 주소는 인터넷 전체 주소여야 해서 /new/ 가 들어 있음 → 나중에 사이트를 맨 위로 옮기면 /new/ 를 빼야 함 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="블랭크">
+<meta property="og:title" content="블랭크가 처음이라면 · 블랭크">
+<meta property="og:description" content="블랭크를 처음 찾은 분을 위한 안내.">
+<meta property="og:image" content="https://www.abetterlife-academy.com/new/assets/og-blank.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="블랭크 로고">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/home.css?v=202612131700">
+<link rel="stylesheet" href="css/cases.css?v=202612131700">
+<link rel="stylesheet" href="css/warm.css?v=202612131200">
+</head>
+<body class="cs-page warm">
+
+<!-- ===== 헤더 (시안 1과 같음) ===== -->
+<div class="gh-wrap">
+  <header class="gh" id="gh">
+    <div class="wrap gh-in">
+      <a class="gh-logo" href="index.html" aria-label="블랭크 홈">
+        <img class="mark" src="assets/logo-blank-mark-warm.svg" alt="">
+        <span class="word">블랭크</span>
+      </a>
+
+      <form class="gh-search" role="search" id="ghSearch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" placeholder="릴스, 블로그 강의 찾기" aria-label="강의·자료 검색">
+      </form>
+
+      <div class="gh-util">
+        <button type="button" class="gh-search-btn" id="ghSearchBtn" aria-label="검색 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <a href="#" class="gh-login">로그인</a>
+      </div>
+
+      <nav class="gh-nav" aria-label="주요 메뉴">
+        <a href="list.html?cat=live">프로그램</a>
+        <a href="list.html?cat=ebook">전자책</a>
+        <a href="list.html?cat=lecture" class="pre-bar">초효율 강의</a>
+        <span class="gh-bar" aria-hidden="true"></span>
+        <div class="dd" id="dd">
+          <a href="list.html?cat=free" class="dd-btn" aria-haspopup="true">무료자료
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </a>
+          <div class="dd-menu">
+            <a href="detail.html"><span class="blank">무료자료 이름 1</span></a>
+            <a href="detail.html"><span class="blank">무료자료 이름 2</span></a>
+            <a href="detail.html"><span class="blank">무료자료 이름 3</span></a>
+            <a href="detail.html"><span class="blank">무료자료 이름 4</span></a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<!--
+  '블랭크가 처음이라면' 안내 페이지 (2026-12-13 사용자 요청 : 홈 '블랭크가 처음이라면 · 더 알아보기'가 옛 회사 사이트로 나가던 것을
+  사이트 안으로. '나중에 페이지 만들게 창만 하나 만들어둬' → 지금은 빈 틀)
+  · 내용이 정해지면 아래 빗금 칸(st-body) 자리에 넣기. 모양은 게시판(cases.html)과 같은 css/cases.css 를 같이 씀
+  · 맨 아래 '분류별로 둘러보기'는 다른 페이지와 같음 (개미지옥 : 여기서 끝나지 않고 목록으로 이어짐)
+-->
+<main class="cs">
+
+  <div class="wrap">
+    <!-- 위쪽 배너 -->
+    <section class="cs-banner" aria-label="블랭크가 처음이라면">
+      <div class="cs-banner-txt">
+        <h1 class="cs-banner-title">블랭크가 처음이라면</h1>
+        <p class="cs-banner-sub"><span class="blank">안내 소개 문구 첫 줄</span><br><span class="blank">안내 소개 문구 둘째 줄</span></p>
+      </div>
+      <svg class="cs-banner-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M13 6.5H6.5v27H13" stroke="#fff" stroke-width="3.6"/>
+        <path d="M27 6.5h6.5v27H27" stroke="#fff" stroke-width="3.6"/>
+        <rect x="15" y="25.9" width="10" height="3.8" rx="1.9" fill="#5b8dff" stroke="none"/>
+      </svg>
+    </section>
+
+    <!-- 안내 내용 자리 (나중에 채움) -->
+    <div class="st-body">
+      <div class="ph">안내 내용 자리<small>블랭크 소개 · 처음 온 분이 보면 좋은 순서 등 (나중에 채움)</small></div>
+    </div>
+  </div>
+
+  <!-- ===== 분류별로 둘러보기 : 페이지 끝에서 멈추지 않고 다른 목록으로 이어짐 (목록 · 상세 페이지 공통) ===== -->
+  <section class="wrap browse" aria-labelledby="browseTitle">
+    <h2 class="browse-h" id="browseTitle">분류별로 둘러보기</h2>
+    <ul class="browse-list">
+      <li data-cat="live"><a href="list.html?cat=live"><strong>프로그램 베스트</strong><span class="browse-go">모두보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><svg class="browse-ico browse-ico--live" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="6" fill="#e5394a"/><text x="24" y="28.6" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" fill="#fff">LIVE</text><circle cx="24" cy="7.5" r="4.5" fill="#e5394a"/><path d="M22.6 5.4v4.2l3.4-2.1z" fill="#fff"/></svg></a></li>
+      <li data-cat="ebook"><a href="list.html?cat=ebook"><strong>전자책</strong><span class="browse-go">모두보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><svg class="browse-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13c-4-3-10-3.5-15-2v25c5-1.5 11-1 15 2 4-3 10-3.5 15-2V11c-5-1.5-11-1-15 2z"/><path d="M24 13v25"/></svg></a></li>
+      <li data-cat="lecture"><a href="list.html?cat=lecture"><strong>초효율 강의</strong><span class="browse-go">모두보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><svg class="browse-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="26" rx="4"/><path d="M20.5 17.5v9l8-4.5z"/><path d="M16 41h16"/></svg></a></li>
+      <li data-cat="free"><a href="list.html?cat=free"><strong>무료 자료</strong><span class="browse-go">모두보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><svg class="browse-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="17" width="34" height="9" rx="2"/><path d="M10 26v14h28V26M24 17v23"/><path d="M24 17c-3-6-11-7-11-2.5S20 17 24 17zM24 17c3-6 11-7 11-2.5S28 17 24 17z"/></svg></a></li>
+    </ul>
+  </section>
+
+</main>
+
+<!-- ===== 푸터 (시안 1과 같음) ===== -->
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div>
+      <nav class="ft-links" aria-label="안내">
+        <a href="#">공지사항</a>
+        <a href="#">이용약관</a>
+        <a href="#">환불정책</a>
+        <a href="#"><b>개인정보처리방침</b></a>
+        <a href="#">자주 묻는 질문</a>
+      </nav>
+      <address class="ft-info">
+        주식회사 어베러라이프 <i></i> 대표이사 정준호 <i></i> 개인정보책임관리자 정준호<br>
+        사업자번호 262-86-02901 <i></i> 통신판매신고번호 제 2025-서울서초-3824호<br>
+        서울특별시 서초구 사평대로53길 94, 어베러빌딩 2층 <i></i> 대표전화 <a href="tel:01026419218">010-2641-9218</a> <i></i> 이메일 <span class="blank">OO@OO.com</span>
+      </address>
+      <p class="ft-copy">© 2026 BLANK. All rights reserved.</p>
+    </div>
+    <a class="ft-logo" href="index.html" aria-label="블랭크 홈">
+      <img class="mark" src="assets/logo-blank-mark-warm.svg" alt="">
+      <span class="word">블랭크</span>
+    </a>
+  </div>
+</footer>
+
+<!-- 카카오톡 상담 (오픈채팅) -->
+<a class="fab" href="https://open.kakao.com/o/gZ85spTi" target="_blank" rel="noopener" aria-label="카카오톡으로 문의하기">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h24a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-7 6v-6H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#14254a"/><circle cx="13" cy="20" r="2" fill="#fff"/><circle cx="20" cy="20" r="2" fill="#fff"/><circle cx="27" cy="20" r="2" fill="#fff"/><path d="M38 18h2a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-1v5l-6-5H24a4 4 0 0 1-4-4v-2" fill="#c9d3e6"/></svg>
+</a>
+
+
+<script src="js/cases.js?v=202612130300"></script>
+</body>
+</html>

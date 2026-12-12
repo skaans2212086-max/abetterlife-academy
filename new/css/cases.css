@@ -251,3 +251,11 @@ a.c-title::after { content: ""; position: absolute; inset: 0; } /* 줄 어디를
 @media (max-width: 374px) {
   .cs-post-product-go { display: none; }
 }
+
+/* ---------- '블랭크가 처음이라면' 안내 페이지 (start.html, 2026-12-13) : 지금은 빈 틀, 내용은 나중에 채움 ---------- */
+.st-body { margin-top: 40px; }
+.st-body .ph { height: auto; min-height: 420px; border-radius: 16px; }
+@media (max-width: 767px) {
+  .st-body { margin-top: 24px; }
+  .st-body .ph { min-height: 260px; border-radius: 14px; }
+}
